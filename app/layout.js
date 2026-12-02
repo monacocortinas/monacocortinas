@@ -4,6 +4,8 @@ import { PerformanceOptimizer } from "@/components/seo/performance-optimizer"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 
+const ICON_VERSION = "v3"
+
 export const metadata = {
   metadataBase: new URL("https://monacocortinas.com"),
   title: {
@@ -11,7 +13,7 @@ export const metadata = {
     template: "%s | Mónaco Cortinas Metálicas - Fabricación Premium Buenos Aires",
   },
   description:
-    "🥇 Cortinas metálicas automáticas y de seguridad en Buenos Aires. Fabricación premium, instalación 24/7, persianas enrollables. ¡Presupuesto GRATIS!",
+    "🥇 Cortinas metálicas automáticas y de seguridad en Buenos Aires. Fabricación propia, instalación 24/7, persianas enrollables. ¡Presupuesto GRATIS!",
   keywords: [
     "cortinas metálicas automáticas buenos aires",
     "cortinas de seguridad para locales",
@@ -320,6 +322,16 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
+  icons: {
+    icon: [
+      { url: `/favicon-16x16.png?v=${ICON_VERSION}`, sizes: "16x16", type: "image/png" },
+      { url: `/favicon-32x32.png?v=${ICON_VERSION}`, sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: `/favicon-16x16.png?v=${ICON_VERSION}`,
+    apple: [
+      { url: `/apple-touch-icon.png?v=${ICON_VERSION}`, sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "es_AR",
@@ -526,18 +538,6 @@ export default function RootLayout({ children }) {
         <link rel="prefetch" href="/cotizador" />
         <link rel="prefetch" href="/tablillas" />
 
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png" />
-        <link rel="apple-touch-icon" sizes="144x144" href="/apple-touch-icon-144x144.png" />
-        <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png" />
-        <link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon-114x114.png" />
-        <link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon-76x76.png" />
-        <link rel="apple-touch-icon" sizes="72x72" href="/apple-touch-icon-72x72.png" />
-        <link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon-60x60.png" />
-        <link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon-57x57.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
         <meta name="msapplication-TileImage" content="/mstile-144x144.png" />
