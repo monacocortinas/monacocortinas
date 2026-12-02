@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { MessageCircle } from "lucide-react"
 
-const TELEFONO_WP = "5491128817818"
+const TELEFONO_WP = "+549-11-4439-3030"
 
 export default function PasarelaProductos({ productos = [] }) {
   const trackRef = useRef(null)

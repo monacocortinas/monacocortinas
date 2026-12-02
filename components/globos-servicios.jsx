@@ -2,7 +2,7 @@
 
 import { Factory, Wrench, Shield, Clock, Award, MessageCircle } from "lucide-react"
 
-const TELEFONO_WP = "5491144393030"
+const TELEFONO_WP = "+549-11-4439-3030"
 const GOOGLE_ADS_ID = "AW-17509790251"
 
 function dispararConversionYRedirigir({ url, eventName, newTab = true }) {

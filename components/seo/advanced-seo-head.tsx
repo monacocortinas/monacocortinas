@@ -283,7 +283,7 @@ export function AdvancedSEOHead() {
                 contactPoint: [
                   {
                     "@type": "ContactPoint",
-                    telephone: "+54-11-2881-7818",
+                    telephone: "+549-11-4439-3030", 
                     contactType: "customer service",
                     availableLanguage: "Spanish",
                     areaServed: "AR",
