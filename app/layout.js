@@ -4,7 +4,7 @@ import { PerformanceOptimizer } from "@/components/seo/performance-optimizer"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 
-const ICON_VERSION = "v4"
+const ICON_VERSION = "v5"
 
 export const metadata = {
   metadataBase: new URL("https://monacocortinas.com"),
@@ -324,11 +324,11 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`, sizes: "16x16", type: "image/png" },
+      { url: `/images/logo-monaco.webp?v=${ICON_VERSION}`, type: "image/webp" },
     ],
-    shortcut: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`,
+    shortcut: `/images/logo-monaco.webp?v=${ICON_VERSION}`,
     apple: [
-      { url: `/public/images/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`, type: "image/png" },
+      { url: `/images/logo-monaco.webp?v=${ICON_VERSION}`, type: "image/webp" },
     ],
   },
   openGraph: {
@@ -554,3 +554,4 @@ export default function RootLayout({ children }) {
     </html>
   )
 }
+
