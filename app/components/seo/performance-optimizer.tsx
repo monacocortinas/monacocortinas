@@ -6,7 +6,6 @@ export function PerformanceOptimizer() {
   useEffect(() => {
     const preloadCriticalResources = () => {
       const criticalImages = ["/images/hero-cortinas-metalicas.jpg", "/images/logo-monaco-cortinas.webp"]
-
       criticalImages.forEach((src) => {
         const link = document.createElement("link")
         link.rel = "preload"
@@ -40,7 +39,7 @@ export function PerformanceOptimizer() {
 
     const optimizeCoreWebVitals = () => {
       // Reducir CLS (Cumulative Layout Shift)
-      const images = document.querySelectorAll("img:not([width]):not([height])")
+      const images = document.querySelectorAll<HTMLImageElement>("img:not([width]):not([height])")
       images.forEach((img) => {
         if (!img.getAttribute("width") && !img.getAttribute("height")) {
           img.style.aspectRatio = "16/9"
