@@ -154,7 +154,7 @@ ${includeMotor ? `✅ MOTOR AUTOMÁTICO:
 📞 CONTACTO PARA PEDIDOS
 
 Empresa: Mónaco Cortinas Metálicas
-Teléfono: +54 11 2881-7818
+Teléfono: +54 9 11 4439-3030
 Email: Monaco.cor@gmail.com
 Dirección: Mariano Castex 100, El Jagüel, Ezeiza
 

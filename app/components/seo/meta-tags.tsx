@@ -78,7 +78,7 @@ export function generateSEOMetadata({
     other: {
       "article:author": "Mónaco Cortinas Metálicas",
       "article:publisher": "https://www.facebook.com/MonacoCortinas",
-      "business:contact_data:phone_number": "+5411-2881-7818",
+      "business:contact_data:phone_number": "+549-11-4439-3030",
       "business:contact_data:email": "Monaco.cor@gmail.com",
       "geo.region": "AR-B",
       "geo.placename": "El Jagüel, Buenos Aires",

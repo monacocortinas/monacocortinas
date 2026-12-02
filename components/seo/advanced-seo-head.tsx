@@ -15,7 +15,7 @@ export function AdvancedSEOHead() {
                 description:
                   "Empresa líder en fabricación e instalación de cortinas metálicas premium con más de 20 años de experiencia en Buenos Aires. Servicio 24/7, garantía extendida y presupuestos gratuitos.",
                 url: "https://monacocortinas.com",
-                telephone: ["+54-11-2881-7818", "+54-9-11-4439-3030"],
+                telephone: ["+54-9-11-4439-3030"],
                 email: "Monaco.cor@gmail.com",
                 priceRange: "$$-$$$",
                 paymentAccepted: [
