@@ -10,8 +10,8 @@ import { PRODUCTOS } from "@/data/productos"
 import { Button } from "@/components/ui/button"
 import { Phone, X, Menu, MessageCircle } from "lucide-react"
 
-const TELEFONO_WP = "5491128817818"
-const TELEFONO_TEL = "+5491128817818"
+const TELEFONO_WP = "5491144393030"
+const TELEFONO_TEL = "+5491144393030"
 const GOOGLE_ADS_ID = "AW-17509790251"
 
 function crearUrlWhatsApp({
