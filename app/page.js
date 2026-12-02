@@ -13,9 +13,11 @@ import { Phone, X, Menu, MessageCircle } from "lucide-react"
 const TELEFONO_WP = "5491144393030"
 const TELEFONO_TEL = "+5491144393030"
 const GOOGLE_ADS_ID = "AW-17509790251"
+const MENSAJE_NAV_WP =
+  "Vengo de la Web de Mónaco, me interesaría comprarles y pedir presupuesto."
 
 function crearUrlWhatsApp({
-  mensaje = "Hola Mónaco Cortinas Metálicas, quiero consultar por cortinas metálicas.",
+  mensaje = MENSAJE_NAV_WP,
   rubro = "",
   trabajoTitulo = "",
   trabajoDescripcion = "",
@@ -183,7 +185,7 @@ export default function MonacoCortinasPage() {
   }
 
   const handleWhatsApp = ({
-    mensaje = "Hola Mónaco Cortinas Metálicas, quiero consultar por cortinas metálicas.",
+    mensaje = MENSAJE_NAV_WP,
     rubro = "",
     trabajoTitulo = "",
     trabajoDescripcion = "",
@@ -248,7 +250,7 @@ export default function MonacoCortinasPage() {
                 className="h-8 bg-green-600 hover:bg-green-700 text-white text-xs"
                 onClick={() =>
                   handleWhatsApp({
-                    mensaje: "Hola Mónaco Cortinas Metálicas, quiero consultar por cortinas metálicas.",
+                    mensaje: MENSAJE_NAV_WP,
                   })
                 }
               >
@@ -288,7 +290,7 @@ export default function MonacoCortinasPage() {
                     className="w-full max-w-xs h-8 bg-green-600 hover:bg-green-700 text-white justify-center text-xs"
                     onClick={() =>
                       handleWhatsApp({
-                        mensaje: "Hola Mónaco Cortinas Metálicas, quiero consultar por cortinas metálicas.",
+                        mensaje: MENSAJE_NAV_WP,
                       })
                     }
                   >
