@@ -143,7 +143,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:path*\\.(ico|png|jpg|jpeg|webp|avif|svg|gif)',
+        source: '/:path((?!api/).*)\\.(ico|png|jpg|jpeg|webp|avif|svg|gif)',
         headers: [
           {
             key: 'Cache-Control',
@@ -164,7 +164,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:path*\\.(css|js|woff|woff2|ttf|eot)',
+        source: '/:path((?!api/).*)\\.(css|js|woff|woff2|ttf|eot)',
         headers: [
           {
             key: 'Cache-Control',
@@ -198,7 +198,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/sitemap-:path*.xml',
+        source: '/sitemap-:slug.xml',
         headers: [
           {
             key: 'Content-Type',
@@ -273,15 +273,11 @@ const nextConfig = {
       { source: '/cortinas-enrollables', destination: '/', permanent: true },
       { source: '/presupuesto', destination: '/cotizador', permanent: true },
       { source: '/cotizar', destination: '/cotizador', permanent: true },
-    ];
-  },
-  async rewrites() {
-    return [
-      { source: '/cortinas-metalicas-comerciales', destination: '/#productos' },
-      { source: '/cortinas-metalicas-automatizadas', destination: '/#productos' },
-      { source: '/reparacion-cortinas-24hs', destination: '/#servicios' },
-      { source: '/instalacion-cortinas-metalicas', destination: '/#servicios' },
-      { source: '/fabricacion-cortinas-metalicas', destination: '/#servicios' },
+      { source: '/cortinas-metalicas-comerciales', destination: '/#productos', permanent: true },
+      { source: '/cortinas-metalicas-automatizadas', destination: '/#productos', permanent: true },
+      { source: '/reparacion-cortinas-24hs', destination: '/#servicios', permanent: true },
+      { source: '/instalacion-cortinas-metalicas', destination: '/#servicios', permanent: true },
+      { source: '/fabricacion-cortinas-metalicas', destination: '/#servicios', permanent: true },
     ];
   },
 };
