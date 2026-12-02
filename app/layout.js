@@ -326,9 +326,7 @@ export const metadata = {
     icon: [
       { url: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`, sizes: "32x32", type: "image/png" },
     ],
-    shortcut: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`,
-    apple: [
-      { url: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`, sizes: "180x180", type: "image/png" },
+    shortcut: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`, apple: [ { url: `/favicon-16x16-Photoroom.png?v=${ICON_VERSION}`, sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {
@@ -400,8 +398,8 @@ export const metadata = {
     "business:contact_data:region": "Buenos Aires, Capital Federal, GBA",
     "business:contact_data:postal_code": "B1805",
     "business:contact_data:country_name": "Argentina",
-    "business:contact_data:phone_number": "+5411-2881-7818",
-    "business:contact_data:whatsapp": "+5411-2881-7818",
+    "business:contact_data:phone_number": "+549-11-4439-3030",
+    "business:contact_data:whatsapp": "+549-11-4439-3030",
     "business:contact_data:email": "Monaco.cor@gmail.com",
     "business:contact_data:website": "https://monacocortinas.com",
     "business:hours:monday": "00:00-23:59",
@@ -445,113 +443,4 @@ export default function RootLayout({ children }) {
               .hero-title { font-size: 2.5rem !important; line-height: 1.2 !important; }
               .hero-subtitle { font-size: 1.25rem !important; }
               .card-hover { transform: none !important; }
-              .group:hover .group-hover\\:scale-110 { transform: none !important; }
-              * { animation-duration: 0.2s !important; transition-duration: 0.2s !important; }
-            }
-            .loading-skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
-            @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-          `,
-          }}
-        />
-
-        <AdvancedSEOHead />
-
-        <link
-          rel="preload"
-          href="/modern-industrial-building-with-metal-shutters.webp"
-          as="image"
-          type="image/webp"
-          fetchPriority="high"
-          media="(max-width: 768px)"
-        />
-        <link rel="preload" href="/images/logo-monaco.webp" as="image" type="image/webp" fetchPriority="high" />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              
-              function reportConversion(eventName, url) {
-                try {
-                  var redirected = false;
-                  var cb = function () {
-                    if (!redirected && url) {
-                      redirected = true;
-                      window.location.href = url;
-                    }
-                  };
-                  
-                  if (typeof gtag !== 'undefined') {
-                    gtag('event', eventName, {
-                      'send_to': 'AW-17509790251',
-                      'event_callback': cb
-                    });
-                  }
-                  
-                  setTimeout(cb, 500);
-                } catch (e) {
-                  if (url) window.location.href = url;
-                }
-              }
-
-              document.addEventListener('DOMContentLoaded', function() {
-                document.addEventListener('click', function (e) {
-                  var a = e.target.closest('a');
-                  if (!a) return;
-                  var href = (a.getAttribute('href') || '').trim();
-                  if (!href) return;
-
-                  var isWA = href.indexOf('wa.me') > -1 || href.indexOf('api.whatsapp.com') > -1;
-                  if (isWA) {
-                    e.preventDefault();
-                    reportConversion('whatsapp_click', href);
-                  }
-                }, true);
-
-                document.addEventListener('click', function (e) {
-                  var a = e.target.closest('a');
-                  if (!a) return;
-                  var href = (a.getAttribute('href') || '').trim();
-                  if (!href) return;
-
-                  var isTel = /^tel:/i.test(href);
-                  if (isTel) {
-                    e.preventDefault();
-                    reportConversion('phone_call', href);
-                  }
-                }, true);
-              });
-            `,
-          }}
-        />
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://wa.me" />
-
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-        <link rel="dns-prefetch" href="//wa.me" />
-
-        <link rel="prefetch" href="/cotizador" />
-        <link rel="prefetch" href="/tablillas" />
-
-        <link rel="manifest" href="/site.webmanifest" />
-
-        <meta name="msapplication-TileImage" content="/mstile-144x144.png" />
-        <meta name="msapplication-square70x70logo" content="/mstile-70x70.png" />
-        <meta name="msapplication-square150x150logo" content="/mstile-150x150.png" />
-        <meta name="msapplication-wide310x150logo" content="/mstile-310x150.png" />
-        <meta name="msapplication-square310x310logo" content="/mstile-310x310.png" />
-      </head>
-      <body className="font-sans">
-        <PerformanceOptimizer>
-          <Suspense fallback={<div className="loading-skeleton h-screen w-full" />}>{children}</Suspense>
-        </PerformanceOptimizer>
-        <Analytics />
-      </body>
-    </html>
-  )
-}
-
+              .group:hover .group-hover\\:scale-110 {
