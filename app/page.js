@@ -12,6 +12,64 @@ import { Phone, X, Menu, MessageCircle } from "lucide-react"
 
 const TELEFONO_WP = "5491128817818"
 const TELEFONO_TEL = "+5491128817818"
+const GOOGLE_ADS_ID = "AW-17509790251"
+
+function crearUrlWhatsApp({
+  mensaje = "Hola, quiero consultar por cortinas metálicas.",
+  rubro = "",
+  trabajoTitulo = "",
+  trabajoDescripcion = "",
+} = {}) {
+  const partes = [mensaje]
+
+  if (trabajoTitulo) {
+    partes.push(
+      `Referencia: ${trabajoTitulo}${rubro ? ` (${rubro})` : ""}${
+        trabajoDescripcion ? ` - ${trabajoDescripcion}` : ""
+      }`
+    )
+  }
+
+  return `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(partes.join("\n"))}`
+}
+
+function dispararConversionYRedirigir({
+  url,
+  eventName,
+  newTab = true,
+}) {
+  if (!url || typeof window === "undefined") return
+
+  const navegar = () => {
+    if (newTab && /^https?:\/\//i.test(url)) {
+      window.open(url, "_blank", "noopener,noreferrer")
+    } else {
+      window.location.href = url
+    }
+  }
+
+  let ejecutado = false
+  const continuar = () => {
+    if (!ejecutado) {
+      ejecutado = true
+      navegar()
+    }
+  }
+
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, {
+        send_to: GOOGLE_ADS_ID,
+        event_callback: continuar,
+      })
+      setTimeout(continuar, 500)
+    } else {
+      continuar()
+    }
+  } catch {
+    navegar()
+  }
+}
 
 const TRABAJOS_REALIZADOS = [
   {
@@ -115,16 +173,37 @@ const TRABAJOS_REALIZADOS = [
 export default function MonacoCortinasPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-  const abrirWhatsAppEnPestana = (mensaje) => {
-    const url = `https://web.whatsapp.com/send?phone=${TELEFONO_WP}&text=${encodeURIComponent(mensaje)}`
-    window.open(url, "_blank", "noopener,noreferrer")
+  const handleLlamar = () => {
+    setIsMobileMenuOpen(false)
+    dispararConversionYRedirigir({
+      url: `tel:${TELEFONO_TEL}`,
+      eventName: "phone_call",
+      newTab: false,
+    })
+  }
+
+  const handleWhatsApp = ({
+    mensaje = "Hola, quiero consultar por cortinas metálicas.",
+    rubro = "",
+    trabajoTitulo = "",
+    trabajoDescripcion = "",
+  } = {}) => {
+    setIsMobileMenuOpen(false)
+    const url = crearUrlWhatsApp({
+      mensaje,
+      rubro,
+      trabajoTitulo,
+      trabajoDescripcion,
+    })
+    dispararConversionYRedirigir({
+      url,
+      eventName: "whatsapp_click",
+      newTab: true,
+    })
   }
 
   return (
     <div id="top" className="min-h-screen bg-white text-gray-900">
-      <link rel="preload" href="/images/logo-monaco.webp" as="image" />
-      <link rel="preload" href="/modern-industrial-building-with-metal-shutters.webp" as="image" />
-
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <nav aria-label="Navegación principal" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden">
           <div className="flex items-center justify-between h-12 lg:h-14 w-full">
@@ -159,7 +238,7 @@ export default function MonacoCortinasPage() {
                 variant="outline"
                 size="sm"
                 className="h-8 border-blue-600 text-blue-600 hover:bg-blue-50 text-xs bg-transparent"
-                onClick={() => window.open(`tel:${TELEFONO_TEL}`, "_self")}
+                onClick={handleLlamar}
               >
                 <Phone className="w-3.5 h-3.5 mr-1.5" />
                 Llamar
@@ -168,7 +247,9 @@ export default function MonacoCortinasPage() {
                 size="sm"
                 className="h-8 bg-green-600 hover:bg-green-700 text-white text-xs"
                 onClick={() =>
-                  abrirWhatsAppEnPestana("Hola, quiero consultar por cortinas metálicas.")
+                  handleWhatsApp({
+                    mensaje: "Hola, quiero consultar por cortinas metálicas.",
+                  })
                 }
               >
                 <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
@@ -197,7 +278,7 @@ export default function MonacoCortinasPage() {
                     variant="outline"
                     size="sm"
                     className="w-full max-w-xs h-8 border-blue-600 text-blue-600 hover:bg-blue-50 justify-center text-xs bg-transparent"
-                    onClick={() => window.open(`tel:${TELEFONO_TEL}`, "_self")}
+                    onClick={handleLlamar}
                   >
                     <Phone className="w-3.5 h-3.5 mr-1.5" />
                     Llamar
@@ -206,7 +287,9 @@ export default function MonacoCortinasPage() {
                     size="sm"
                     className="w-full max-w-xs h-8 bg-green-600 hover:bg-green-700 text-white justify-center text-xs"
                     onClick={() =>
-                      abrirWhatsAppEnPestana("Hola, quiero consultar por cortinas metálicas.")
+                      handleWhatsApp({
+                        mensaje: "Hola, quiero consultar por cortinas metálicas.",
+                      })
                     }
                   >
                     <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
@@ -268,14 +351,28 @@ export default function MonacoCortinasPage() {
                       ? "Comercial"
                       : "Residencial")
 
+                const urlTrabajo = crearUrlWhatsApp({
+                  mensaje: "Hola! Quiero consultar por un trabajo similar.",
+                  rubro,
+                  trabajoTitulo: item.title,
+                  trabajoDescripcion: item.description,
+                })
+
                 return (
                   <a
                     key={index}
-                    href={`https://web.whatsapp.com/send?phone=${TELEFONO_WP}&text=${encodeURIComponent(
-                      `Hola! Quiero consultar por un trabajo similar a "${item.title}" (${item.description}).`
-                    )}`}
+                    href={urlTrabajo}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleWhatsApp({
+                        mensaje: "Hola! Quiero consultar por un trabajo similar.",
+                        rubro,
+                        trabajoTitulo: item.title,
+                        trabajoDescripcion: item.description,
+                      })
+                    }}
                     aria-label={`Consultar por ${item.title} (${rubro}) - ${item.description} en WhatsApp`}
                     className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 shadow-lg hover:shadow-2xl transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >

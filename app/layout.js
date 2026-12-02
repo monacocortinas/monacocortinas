@@ -299,7 +299,7 @@ export const metadata = {
     "cortinas metálicas barreras vehiculares",
     "cortinas metálicas control acceso",
   ],
-  authors: [{ name: "Mónaco Cortinas Metálicas", url: "https://monacocortinas.com.ar" }],
+  authors: [{ name: "Mónaco Cortinas Metálicas", url: "https://monacocortinas.com" }],
   creator: "Mónaco Cortinas Metálicas - Especialistas en Seguridad",
   publisher: "Mónaco Cortinas Metálicas SRL",
   formatDetection: {
@@ -554,3 +554,4 @@ export default function RootLayout({ children }) {
     </html>
   )
 }
+
