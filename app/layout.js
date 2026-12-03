@@ -443,4 +443,13 @@ export default function RootLayout({ children }) {
               .hero-title { font-size: 2.5rem !important; line-height: 1.2 !important; }
               .hero-subtitle { font-size: 1.25rem !important; }
               .card-hover { transform: none !important; }
-              .group:hover .group-hover\\:scale-110 {
+              .group:hover .group-hover\\:scale-110 { transform: scale(1.1) !important; }
+            }
+            `,
+          }}
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  )
+}

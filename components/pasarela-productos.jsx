@@ -4,7 +4,42 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { MessageCircle } from "lucide-react"
 
-const TELEFONO_WP = "+549-11-4439-3030"
+const TELEFONO_WP = "5491144393030"
+const GOOGLE_ADS_ID = "AW-17509790251"
+
+function dispararConversionYRedirigir({ url, eventName, newTab = true }) {
+  if (!url || typeof window === "undefined") return
+
+  const navegar = () => {
+    if (newTab && /^https?:\/\//i.test(url)) {
+      window.open(url, "_blank", "noopener,noreferrer")
+    } else {
+      window.location.href = url
+    }
+  }
+
+  let ejecutado = false
+  const continuar = () => {
+    if (!ejecutado) {
+      ejecutado = true
+      navegar()
+    }
+  }
+
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, {
+        send_to: GOOGLE_ADS_ID,
+        event_callback: continuar,
+      })
+      setTimeout(continuar, 500)
+    } else {
+      continuar()
+    }
+  } catch {
+    navegar()
+  }
+}
 
 export default function PasarelaProductos({ productos = [] }) {
   const trackRef = useRef(null)
@@ -23,16 +58,10 @@ export default function PasarelaProductos({ productos = [] }) {
   }
 
   const obtenerLinkWp = (producto) => {
-    if (producto?.whatsappUrl) {
-      return producto.whatsappUrl.replace(
-        /^https?:\/\/(api\.whatsapp\.com|wa\.me)\/send\?/,
-        "https://web.whatsapp.com/send?"
-      )
-    }
     const nombre = producto?.name || producto?.nombre || "este producto"
     const detalle = esMotor(producto) ? "" : " (fabricación a medida)"
     const texto = `Hola! Quiero consultar por "${nombre}"${detalle}. ¿Me pasan precio y disponibilidad?`
-    return `https://web.whatsapp.com/send?phone=${TELEFONO_WP}&text=${encodeURIComponent(texto)}`
+    return `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(texto)}`
   }
 
   const listaLoop = productos.length > 1 ? [...productos, ...productos] : productos
@@ -112,6 +141,14 @@ export default function PasarelaProductos({ productos = [] }) {
                 href={wpLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  dispararConversionYRedirigir({
+                    url: wpLink,
+                    eventName: "whatsapp_click",
+                    newTab: true,
+                  })
+                }}
                 onMouseEnter={() => setPausado(true)}
                 onMouseLeave={() => setPausado(false)}
                 onFocus={() => setPausado(true)}
