@@ -3,12 +3,12 @@
 import { useState } from "react"
 import ReproductorMusica from "@/components/reproductor-musica"
 import Image from "next/image"
-import HeroPersiana from "@/components/hero-persiana"
 import GlobosServicios from "@/components/globos-servicios"
 import PasarelaProductos from "@/components/pasarela-productos"
+import ComparadorAntesDespues from "@/components/comparador-antes-despues"
 import { PRODUCTOS } from "@/data/productos"
 import { Button } from "@/components/ui/button"
-import { Phone, X, Menu, MessageCircle } from "lucide-react"
+import { Phone, X, Menu, MessageCircle, ShieldCheck } from "lucide-react"
 
 const TELEFONO_WP = "5491144393030"
 const TELEFONO_TEL = "+5491144393030"
@@ -16,30 +16,11 @@ const GOOGLE_ADS_ID = "AW-17509790251"
 const MENSAJE_NAV_WP =
   "Vengo de la Web de Mónaco, me interesaría comprarles y pedir presupuesto."
 
-function crearUrlWhatsApp({
-  mensaje = MENSAJE_NAV_WP,
-  rubro = "",
-  trabajoTitulo = "",
-  trabajoDescripcion = "",
-} = {}) {
-  const partes = [mensaje]
-
-  if (trabajoTitulo) {
-    partes.push(
-      `Referencia: ${trabajoTitulo}${rubro ? ` (${rubro})` : ""}${
-        trabajoDescripcion ? ` - ${trabajoDescripcion}` : ""
-      }`
-    )
-  }
-
-  return `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(partes.join("\n"))}`
+function crearUrlWhatsApp(mensaje = MENSAJE_NAV_WP) {
+  return `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(mensaje)}`
 }
 
-function dispararConversionYRedirigir({
-  url,
-  eventName,
-  newTab = true,
-}) {
+function dispararConversionYRedirigir({ url, eventName, newTab = true }) {
   if (!url || typeof window === "undefined") return
 
   const navegar = () => {
@@ -73,107 +54,110 @@ function dispararConversionYRedirigir({
   }
 }
 
+function IsotipoMonacoM({ className = "w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32" }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      className={className}
+      role="img"
+      aria-label="Logo M Mónaco Cortinas Metálicas"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 52C12 29.9086 29.9086 12 52 12H188V148C188 170.091 170.091 188 148 188H12V52Z"
+        fill="#0096DB"
+      />
+      <path
+        d="M32 64C32 46.3269 46.3269 32 64 32H168V136C168 153.673 153.673 168 136 168H32V64Z"
+        fill="#2B2E33"
+      />
+      <path
+        d="M58 142V60L100 98L142 60V142H124V96L100 118L76 96V142H58Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  )
+}
+
 const TRABAJOS_REALIZADOS = [
   {
-    src: "/images/trabajo-1.jpg",
+    beforeSrc: "/images/antes1.jfif",
+    afterSrc: "/images/despuess1.jfif",
+    tag: "Comercial",
+    title: "Cerramiento Integral de Frente Comercial",
+    description: "Múltiples cortinas metálicas galvanizadas",
+    detalle:
+      "Se equipó todo el frente con cortinas metálicas galvanizadas a medida sobre vanos abiertos y sectores vidriados, brindando seguridad y cierre uniforme en toda la fachada.",
+  },
+  {
+    beforeSrc: "/images/antes2.jpg",
+    afterSrc: "/images/dps2.jpg",
+    tag: "Comercial",
+    title: "Cortina Galvanizada en Autoservicio",
+    description: "Cierre de frente comercial a medida",
+    detalle:
+      "Fabricación e instalación de cortina metálica galvanizada sobre el vano principal del local, aportando cierre seguro y prolijo para la mercadería.",
+  },
+  {
+    beforeSrc: "/images/antes3.jpeg",
+    afterSrc: "/images/dps3.jpeg",
     tag: "Residencial",
-    title: "Cortina con Rejilla de Seguridad",
-    description: "Instalación en garaje residencial",
+    title: "Cortina Galvanizada en Cochera Residencial",
+    description: "Reemplazo de reja por cortina ciega",
+    detalle:
+      "Se desmontó el portón de rejas existente y se colocó una cortina metálica galvanizada a medida con guías laterales, aportando mayor privacidad y seguridad en el acceso vehicular.",
   },
   {
-    src: "/images/trabajo-2.jpg",
+    beforeSrc: "/images/antes4.jpg",
+    afterSrc: "/images/despues4.jpg",
+    tag: "Industrial",
+    title: "Cortina Industrial en Depósito de Materiales",
+    description: "Cerramiento de gran luz en galpón",
+    detalle:
+      "Fabricación e instalación de cortina metálica galvanizada de gran formato sobre el acceso principal del depósito de materiales, brindando cierre seguro y resguardo de la mercadería.",
+  },
+  {
+    beforeSrc: "/images/antess5.jpg",
+    afterSrc: "/images/despues5.jpg",
     tag: "Residencial",
-    title: "Cortina Residencial Premium",
-    description: "Entrada principal con cerradura",
+    title: "Renovación de Cortinas Dobles en Frente",
+    description: "Dos cortinas metálicas galvanizadas a medida",
+    detalle:
+      "Se reemplazaron las cortinas anteriores por dos paños galvanizados nuevos colocados a medida en cada vano, mejorando la terminación, el desplazamiento y la seguridad del frente.",
   },
   {
-    src: "/images/trabajo-3.jpg",
-    tag: "Industrial",
-    title: "Cortina Industrial Gran Formato",
-    description: "Nave industrial - Vista exterior",
+    beforeSrc: "/images/antess6.jpg",
+    afterSrc: "/images/despuess6.jpg",
+    tag: "Comercial",
+    title: "Cortina y Puerta de Escape Renovadas",
+    description: "Reacondicionamiento integral de acceso peatonal",
+    detalle:
+      "Se renovó el paño galvanizado y se reemplazó la puerta de escape oxidada por un conjunto reforzado con terminación en negro mate, bisagras resistentes y cerradura de seguridad.",
   },
   {
-    src: "/images/trabajo-4.jpg",
-    tag: "Industrial",
-    title: "Instalación Industrial",
-    description: "Galpón de gran envergadura",
+    beforeSrc: "/images/antes7.jfif",
+    afterSrc: "/images/despues7.jpeg",
+    tag: "Comercial",
+    title: "Cortina de Reja en Frente Comercial",
+    description: "Protección de vidriera y acceso en tono verde",
+    detalle:
+      "Se instaló una cortina metálica de malla/reja a medida con terminación en verde a tono con el frente, brindando seguridad sobre la puerta y los paños vidriados y conservando la visibilidad del local.",
   },
   {
-    src: "/images/trabajo-5.jpg",
+    beforeSrc: "/images/antes8.jpg",
+    afterSrc: "/images/despues8.jpg",
     tag: "Residencial",
-    title: "Cortina en Construcción",
-    description: "Instalación residencial en obra",
-  },
-  {
-    src: "/images/trabajo-6.jpg",
-    tag: "Industrial",
-    title: "Cortina Industrial Doble",
-    description: "Sistema de gran tamaño",
-  },
-  {
-    src: "/images/trabajo-7.jpg",
-    tag: "Comercial",
-    title: "Sistema Automatizado",
-    description: "Con motor Mofic integrado",
-  },
-  {
-    src: "/images/trabajo-8.jpg",
-    tag: "Comercial",
-    title: "Local Comercial Moderno",
-    description: "Centro comercial premium",
-  },
-  {
-    src: "/images/trabajo-9.jpg",
-    tag: "Comercial",
-    title: "Instalación Nocturna",
-    description: "Servicio 24 horas disponible",
-  },
-  {
-    src: "/images/trabajo-10.jpg",
-    tag: "Comercial",
-    title: "Centro Comercial",
-    description: "Instalación en galería comercial",
-  },
-  {
-    src: "/images/trabajo-11.jpg",
-    tag: "Comercial",
-    title: "Local Comercial con Puerta",
-    description: "Cortina azul con puerta integrada",
-  },
-  {
-    src: "/images/trabajo-12.jpg",
-    tag: "Industrial",
-    title: "Nave Industrial Interior",
-    description: "Múltiples cortinas en construcción",
-  },
-  {
-    src: "/images/trabajo-13.jpg",
-    tag: "Residencial",
-    title: "Cortina Residencial Galvanizada",
-    description: "Acabado premium brillante",
-  },
-  {
-    src: "/images/trabajo-14.jpg",
-    tag: "Industrial",
-    title: "Complejo Industrial",
-    description: "Múltiples cortinas gran formato",
-  },
-  {
-    src: "/images/trabajo-15.jpg",
-    tag: "Residencial",
-    title: "Garajes Residenciales Dobles",
-    description: "Casa moderna con cortinas gemelas",
-  },
-  {
-    src: "/images/trabajo-16.jpg",
-    tag: "Comercial",
-    title: "Cortinas Microperforadas",
-    description: "Serie de locales con ventilación",
+    title: "Cortina Galvanizada Automatizada en Acceso a Patio",
+    description: "Cerramiento a medida con motor y terminación Mónaco",
+    detalle:
+      "Se cerró el vano abierto entre el interior y el patio mediante una cortina metálica galvanizada a medida con motor de accionamiento, brindando cierre seguro y cómodo.",
   },
 ]
 
 export default function MonacoCortinasPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [globosRevelados, setGlobosRevelados] = useState(true)
 
   const handleLlamar = () => {
     setIsMobileMenuOpen(false)
@@ -184,30 +168,22 @@ export default function MonacoCortinasPage() {
     })
   }
 
-  const handleWhatsApp = ({
-    mensaje = MENSAJE_NAV_WP,
-    rubro = "",
-    trabajoTitulo = "",
-    trabajoDescripcion = "",
-  } = {}) => {
+  const handleWhatsApp = (mensaje = MENSAJE_NAV_WP) => {
     setIsMobileMenuOpen(false)
-    const url = crearUrlWhatsApp({
-      mensaje,
-      rubro,
-      trabajoTitulo,
-      trabajoDescripcion,
-    })
     dispararConversionYRedirigir({
-      url,
+      url: crearUrlWhatsApp(mensaje),
       eventName: "whatsapp_click",
       newTab: true,
     })
   }
 
   return (
-    <div id="top" className="min-h-screen bg-white text-gray-900">
+    <div id="top" className="min-h-screen w-full overflow-x-hidden bg-slate-950 text-gray-900">
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
-        <nav aria-label="Navegación principal" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+        <nav
+          aria-label="Navegación principal"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden"
+        >
           <div className="flex items-center justify-between h-12 lg:h-14 w-full">
             <div className="flex items-center justify-start flex-shrink-0">
               <a
@@ -217,10 +193,7 @@ export default function MonacoCortinasPage() {
                 onClick={(e) => {
                   e.preventDefault()
                   setIsMobileMenuOpen(false)
-                  window.scrollTo({
-                    top: 0,
-                    behavior: "smooth",
-                  })
+                  window.scrollTo({ top: 0, behavior: "smooth" })
                 }}
               >
                 <Image
@@ -248,11 +221,7 @@ export default function MonacoCortinasPage() {
               <Button
                 size="sm"
                 className="h-8 bg-green-600 hover:bg-green-700 text-white text-xs"
-                onClick={() =>
-                  handleWhatsApp({
-                    mensaje: MENSAJE_NAV_WP,
-                  })
-                }
+                onClick={() => handleWhatsApp(MENSAJE_NAV_WP)}
               >
                 <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
                 WhatsApp
@@ -274,30 +243,24 @@ export default function MonacoCortinasPage() {
 
           {isMobileMenuOpen && (
             <div className="lg:hidden border-t border-gray-200 bg-white w-full text-center">
-              <div className="px-4 py-3 w-full flex flex-col items-center">
-                <div className="flex flex-col items-center space-y-2 w-full">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full max-w-xs h-8 border-blue-600 text-blue-600 hover:bg-blue-50 justify-center text-xs bg-transparent"
-                    onClick={handleLlamar}
-                  >
-                    <Phone className="w-3.5 h-3.5 mr-1.5" />
-                    Llamar
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="w-full max-w-xs h-8 bg-green-600 hover:bg-green-700 text-white justify-center text-xs"
-                    onClick={() =>
-                      handleWhatsApp({
-                        mensaje: MENSAJE_NAV_WP,
-                      })
-                    }
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
-                    WhatsApp
-                  </Button>
-                </div>
+              <div className="px-4 py-3 w-full flex flex-col items-center space-y-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full max-w-xs h-8 border-blue-600 text-blue-600 hover:bg-blue-50 justify-center text-xs bg-transparent"
+                  onClick={handleLlamar}
+                >
+                  <Phone className="w-3.5 h-3.5 mr-1.5" />
+                  Llamar
+                </Button>
+                <Button
+                  size="sm"
+                  className="w-full max-w-xs h-8 bg-green-600 hover:bg-green-700 text-white justify-center text-xs"
+                  onClick={() => handleWhatsApp(MENSAJE_NAV_WP)}
+                >
+                  <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
+                  WhatsApp
+                </Button>
               </div>
             </div>
           )}
@@ -305,17 +268,127 @@ export default function MonacoCortinasPage() {
       </header>
 
       <main className="pt-12 lg:pt-14">
-        <div className="relative w-full h-[calc(100dvh-3rem)] lg:h-[calc(100dvh-3.5rem)] overflow-hidden">
-          <HeroPersiana />
-          <GlobosServicios />
-        </div>
+        <section
+          onMouseEnter={() => setGlobosRevelados(true)}
+          onTouchStart={() => setGlobosRevelados(true)}
+          style={{
+            backgroundImage: `
+              radial-gradient(circle at 50% 42%, rgba(0, 150, 219, 0.22), transparent 58%),
+              repeating-linear-gradient(
+                180deg,
+                rgba(148, 163, 184, 0.04) 0px,
+                rgba(148, 163, 184, 0.04) 4px,
+                rgba(15, 23, 42, 0.25) 9px,
+                rgba(2, 6, 23, 0.45) 14px
+              )
+            `,
+          }}
+          className="relative w-full min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.5rem)] flex flex-col justify-between bg-slate-950 px-3.5 sm:px-6 lg:px-8 pt-4 pb-16 sm:py-8 overflow-hidden"
+        >
+          <style>{`
+            @keyframes giroLogo3DFijo {
+              0% {
+                opacity: 0;
+                transform: perspective(1200px) rotateY(-45deg) scale(0.92);
+              }
+              16% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(0deg) scale(1);
+              }
+              85% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(360deg) scale(1);
+              }
+              100% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(360deg) scale(1);
+              }
+            }
+
+            @keyframes entradaTextoFijo {
+              0% {
+                opacity: 0;
+                transform: translateY(8px);
+              }
+              18%, 100% {
+                opacity: 1;
+                transform: translateY(0px);
+              }
+            }
+
+            .logo-3d-solo {
+              animation: giroLogo3DFijo 3.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+              transform-style: preserve-3d;
+            }
+
+            .texto-fijo-marca {
+              animation: entradaTextoFijo 3.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+          `}</style>
+
+          <div className="relative z-10 max-w-5xl w-full mx-auto">
+            <GlobosServicios
+              grupo="superior"
+              revelado={globosRevelados}
+              onSelectServicio={(servicio) =>
+                handleWhatsApp(
+                  `Hola Mónaco, vengo de la web y quisiera consultar por *${servicio}* para pedir presupuesto.`
+                )
+              }
+            />
+          </div>
+
+          <div className="relative z-20 my-auto py-4 flex flex-col items-center justify-center text-center px-2">
+            <div className="logo-3d-solo flex items-center justify-center drop-shadow-[0_18px_35px_rgba(0,150,219,0.35)]">
+              <IsotipoMonacoM />
+            </div>
+
+            <div className="texto-fijo-marca mt-3 sm:mt-4 flex flex-col items-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0096DB]/15 border border-[#0096DB]/35 px-3 py-0.5 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-sky-300 mb-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0096DB]" />
+                Fábrica Directa · Garantía Escrita
+              </span>
+
+              <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white uppercase">
+                Cortinas Metálicas <span className="text-[#0096DB]">Mónaco</span>
+              </h1>
+
+              <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm tracking-widest uppercase text-slate-300/90">
+                Fabricación · Instalación · Automatización
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleWhatsApp(MENSAJE_NAV_WP)}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl bg-[#0096DB] hover:bg-[#0082be] text-white border border-sky-300/30 px-4 py-2 text-xs sm:text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(0,150,219,0.65)] transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Pedir presupuesto rápido
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 max-w-5xl w-full mx-auto">
+            <GlobosServicios
+              grupo="inferior"
+              revelado={globosRevelados}
+              onSelectServicio={(servicio) =>
+                handleWhatsApp(
+                  `Hola Mónaco, vengo de la web y quisiera consultar por *${servicio}* para pedir presupuesto.`
+                )
+              }
+            />
+          </div>
+        </section>
 
         <PasarelaProductos productos={PRODUCTOS} />
 
         <section
           id="galeria"
           aria-label="Trabajos realizados"
-          className="relative w-full bg-slate-950 text-white border-t border-slate-800 py-10 sm:py-14 overflow-hidden"
+          className="relative w-full bg-slate-950 text-white border-t border-slate-800 py-10 sm:py-16 overflow-hidden"
           style={{
             backgroundImage: `
               radial-gradient(circle at 50% 0%, rgba(0, 150, 219, 0.14), transparent 55%),
@@ -330,91 +403,108 @@ export default function MonacoCortinasPage() {
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="mb-6 sm:mb-8 text-center">
-              <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight drop-shadow">
+            <div className="mb-6 sm:mb-10 text-center">
+              <h2 className="text-lg sm:text-3xl font-extrabold tracking-tight text-white leading-tight drop-shadow">
                 Trabajos realizados
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-300/90 max-w-xl mx-auto">
-                Instalaciones residenciales, comerciales e industriales ejecutadas a medida.
+              <p className="mt-2 text-xs sm:text-sm text-slate-300/90 max-w-2xl mx-auto">
+                Mové la barra central en cada obra para comparar el antes y el después de nuestras instalaciones residenciales, comerciales e industriales.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {TRABAJOS_REALIZADOS.map((item, index) => {
-                const rubro =
-                  item.tag ||
-                  (item.title.toLowerCase().includes("industrial") ||
-                  item.description.toLowerCase().includes("industrial") ||
-                  item.description.toLowerCase().includes("galpón")
-                    ? "Industrial"
-                    : item.description.toLowerCase().includes("comercial") ||
-                        item.description.toLowerCase().includes("locales") ||
-                        item.description.toLowerCase().includes("motor")
-                      ? "Comercial"
-                      : "Residencial")
-
-                const urlTrabajo = crearUrlWhatsApp({
-                  mensaje: "Hola Mónaco Cortinas Metálicas, quiero consultar por un trabajo similar.",
-                  rubro,
-                  trabajoTitulo: item.title,
-                  trabajoDescripcion: item.description,
-                })
-
-                return (
-                  <a
-                    key={index}
-                    href={urlTrabajo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      handleWhatsApp({
-                        mensaje: "Hola Mónaco Cortinas Metálicas, quiero consultar por un trabajo similar.",
-                        rubro,
-                        trabajoTitulo: item.title,
-                        trabajoDescripcion: item.description,
-                      })
-                    }}
-                    aria-label={`Consultar por ${item.title} (${rubro}) - ${item.description} en WhatsApp`}
-                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 shadow-lg hover:shadow-2xl transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    <Image
-                      src={item.src || "/placeholder.svg?height=400&width=600"}
-                      alt={`${item.title} - ${item.description}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent group-hover:from-slate-950/95 group-hover:via-slate-950/55 transition-colors duration-300" />
-
-                    <span className="absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white border border-white/15">
-                      {rubro}
-                    </span>
-
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
-                      <div className="min-w-0">
-                        <h3 className="font-semibold text-xs sm:text-sm leading-tight line-clamp-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-[11px] sm:text-xs text-slate-300 leading-snug mt-0.5 line-clamp-1">
-                          {item.description}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-600 group-hover:bg-green-500 flex-shrink-0 shadow-md transition-colors">
-                        <MessageCircle className="w-4 h-4 text-white" />
-                      </span>
-                    </div>
-                  </a>
-                )
-              })}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
+              {TRABAJOS_REALIZADOS.map((item, index) => (
+                <ComparadorAntesDespues
+                  key={index}
+                  imagenAntes={item.beforeSrc}
+                  imagenDespues={item.afterSrc}
+                  rubro={item.tag}
+                  titulo={item.title}
+                  descripcion={item.description}
+                  detalleTrabajo={item.detalle}
+                />
+              ))}
             </div>
           </div>
         </section>
       </main>
 
+      <footer
+        className="relative w-full bg-slate-950 text-slate-300 border-t border-slate-800/90 overflow-hidden"
+        style={{
+          backgroundImage: `
+            radial-gradient(circle at 50% 0%, rgba(0, 150, 219, 0.16), transparent 60%),
+            repeating-linear-gradient(
+              180deg,
+              rgba(75, 80, 87, 0.11) 0px,
+              rgba(100, 106, 115, 0.11) 5px,
+              rgba(37, 40, 44, 0.18) 11px,
+              rgba(15, 23, 42, 0.32) 16px
+            )
+          `,
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#0096DB]/80 to-transparent"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-center md:text-left">
+            <div className="md:col-span-6 flex flex-col items-center md:items-start">
+              <div className="flex items-center gap-3">
+                <IsotipoMonacoM className="w-10 h-10 flex-shrink-0" />
+                <div>
+                  <p className="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">
+                    Fca. <span className="text-[#0096DB]">Mónaco</span>
+                  </p>
+                  <p className="text-[11px] uppercase tracking-widest text-sky-300/80 font-semibold">
+                    Cortinas Metálicas
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+                Fabricación a medida, reparación, colocación y automatización de cortinas metálicas residenciales, comerciales e industriales.
+              </p>
+            </div>
+
+            <div className="md:col-span-6 flex flex-col items-center md:items-end">
+              <span className="text-xs font-bold uppercase tracking-wider text-white mb-3">
+                Presupuestos y atención
+              </span>
+              <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleLlamar}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-sky-300 hover:text-white border border-slate-700/80 hover:border-[#0096DB]/70 px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  Llamar ahora
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleWhatsApp(MENSAJE_NAV_WP)}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl bg-[#0096DB] hover:bg-[#0082be] text-white border border-sky-300/30 px-4 py-2 text-xs font-semibold shadow-[0_10px_22px_-8px_rgba(0,150,219,0.55)] transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  Consultar por WhatsApp
+                </button>
+              </div>
+              <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0096DB]" />
+                <span>Atención directa de fábrica</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 text-center">
+            <p>© {new Date().getFullYear()} Fca. Mónaco. Todos los derechos reservados.</p>
+            <p className="text-slate-500">Fábrica de Cortinas Metálicas Mónaco</p>
+          </div>
+        </div>
+      </footer>
+
       <ReproductorMusica />
     </div>
   )
 }
-

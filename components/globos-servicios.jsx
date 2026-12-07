@@ -1,156 +1,54 @@
 "use client"
 
-import { Factory, Wrench, Shield, Clock, Award, MessageCircle } from "lucide-react"
+import { Factory, Wrench, Shield, Cpu, MessageSquare, Clock } from "lucide-react"
 
-const TELEFONO_WP = "5491144393030"
-const GOOGLE_ADS_ID = "AW-17509790251"
-
-function dispararConversionYRedirigir({ url, eventName, newTab = true }) {
-  if (!url || typeof window === "undefined") return
-
-  const navegar = () => {
-    if (newTab && /^https?:\/\//i.test(url)) {
-      window.open(url, "_blank", "noopener,noreferrer")
-    } else {
-      window.location.href = url
-    }
-  }
-
-  let ejecutado = false
-  const continuar = () => {
-    if (!ejecutado) {
-      ejecutado = true
-      navegar()
-    }
-  }
-
-  try {
-    if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, {
-        send_to: GOOGLE_ADS_ID,
-        event_callback: continuar,
-      })
-      setTimeout(continuar, 500)
-    } else {
-      continuar()
-    }
-  } catch {
-    navegar()
-  }
-}
-
-const GLOBOS_IZQUIERDA = [
-  {
-    titulo: "Fabricación",
-    detalle: "A medida en chapa galvanizada",
-    icon: Factory,
-    delay: "0s",
-    mensaje: "Hola! Quiero consultar por FABRICACIÓN a medida de cortinas metálicas.",
-  },
-  {
-    titulo: "Reparación",
-    detalle: "Ejes, resortes, guías y trabas",
-    icon: Wrench,
-    delay: "0.35s",
-    mensaje: "Hola! Necesito cotizar una REPARACIÓN de cortina metálica.",
-  },
-  {
-    titulo: "Instalación",
-    detalle: "Colocación profesional en obra/local",
-    icon: Shield,
-    delay: "0.7s",
-    mensaje: "Hola! Me interesa solicitar INSTALACIÓN de cortina metálica.",
-  },
+const SERVICIOS_SUPERIORES = [
+  { label: "Fabricación", icon: Factory },
+  { label: "Reparación", icon: Wrench },
+  { label: "Instalación", icon: Shield },
 ]
 
-const GLOBOS_DERECHA = [
-  {
-    titulo: "Automatización",
-    detalle: "Motores Somfy, Pujol y Mofic",
-    icon: Award,
-    delay: "1.05s",
-    mensaje: "Hola! Quiero información sobre AUTOMATIZACIÓN y motores para cortinas.",
-  },
-  {
-    titulo: "Asesoramiento",
-    detalle: "Medición y presupuesto sin cargo",
-    icon: MessageCircle,
-    delay: "1.4s",
-    mensaje: "Hola! Necesito ASESORAMIENTO y presupuesto para mi proyecto.",
-  },
-  {
-    titulo: "Urgencias 24/7",
-    detalle: "Atención rápida los 365 días",
-    icon: Clock,
-    delay: "1.75s",
-    mensaje: "Hola! Tengo una URGENCIA 24/7 con una cortina metálica.",
-  },
+const SERVICIOS_INFERIORES = [
+  { label: "Automatización", icon: Cpu },
+  { label: "Asesoramiento", icon: MessageSquare },
+  { label: "Urgencias 24/7", icon: Clock },
 ]
 
-export default function GlobosServicios() {
-  const abrirWhatsApp = (mensaje) => {
-    const url = `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(mensaje)}`
-    dispararConversionYRedirigir({
-      url,
-      eventName: "whatsapp_click",
-      newTab: true,
-    })
-  }
-
-  const renderColumna = (items, lado) => (
-    <div
-      className={`pointer-events-auto flex flex-col gap-2.5 sm:gap-3 w-36 sm:w-52 md:w-60 lg:w-64 overflow-visible ${
-        lado === "izquierda" ? "items-start" : "items-end"
-      }`}
-    >
-      {items.map((item) => {
-        const Icono = item.icon
-        return (
-          <button
-            key={item.titulo}
-            type="button"
-            onClick={() => abrirWhatsApp(item.mensaje)}
-            style={{ animationDelay: item.delay }}
-            className="tarjeta-flotante group relative w-full rounded-2xl bg-slate-950/90 hover:bg-blue-700/95 backdrop-blur-md text-white shadow-xl hover:shadow-blue-500/40 border border-blue-400/35 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2.5 sm:gap-3.5 text-left transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-          >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600/35 border border-blue-300/30 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-              <Icono className="w-4 h-4 sm:w-5 sm:h-5 text-blue-200" />
-            </div>
-            <div className="min-w-0">
-              <div className="font-bold text-xs sm:text-sm lg:text-base leading-snug text-white">
-                {item.titulo}
-              </div>
-              <div className="text-[11px] sm:text-xs text-blue-100/85 leading-snug mt-0.5 line-clamp-2">
-                {item.detalle}
-              </div>
-            </div>
-          </button>
-        )
-      })}
-    </div>
-  )
+export default function GlobosServicios({
+  grupo = "todos",
+  revelado = true,
+  onSelectServicio,
+}) {
+  const items =
+    grupo === "superior"
+      ? SERVICIOS_SUPERIORES
+      : grupo === "inferior"
+      ? SERVICIOS_INFERIORES
+      : [...SERVICIOS_SUPERIORES, ...SERVICIOS_INFERIORES]
 
   return (
     <div
-      aria-label="Accesos rápidos de servicios"
-      className="pointer-events-none absolute inset-x-0 inset-y-0 my-auto h-fit z-10 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 overflow-visible"
+      className={`w-full transition-all duration-500 ${
+        revelado ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
     >
-      <style jsx>{`
-        @keyframes flotarRectangulo {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-6px);
-          }
-        }
-        .tarjeta-flotante {
-          animation: flotarRectangulo 4.5s ease-in-out infinite;
-        }
-      `}</style>
-
-      {renderColumna(GLOBOS_IZQUIERDA, "izquierda")}
-      {renderColumna(GLOBOS_DERECHA, "derecha")}
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-4xl mx-auto">
+        {items.map(({ label, icon: Icon }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => onSelectServicio?.(label)}
+            className="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-slate-900/75 hover:bg-slate-900/95 border border-slate-800/90 hover:border-[#0096DB]/60 px-2 py-2.5 sm:px-4 sm:py-3.5 text-center shadow-[0_10px_25px_-10px_rgba(0,0,0,0.8)] hover:shadow-[0_12px_28px_-8px_rgba(0,150,219,0.35)] transition-all cursor-pointer"
+          >
+            <span className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#0096DB]/15 border border-[#0096DB]/30 text-[#0096DB] group-hover:bg-[#0096DB]/25 group-hover:scale-105 transition-all">
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+            </span>
+            <span className="text-[11px] sm:text-sm font-semibold text-slate-100 group-hover:text-white leading-tight">
+              {label}
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
