@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import ReproductorMusica from "@/components/reproductor-musica"
 import Image from "next/image"
 import GlobosServicios from "@/components/globos-servicios"
@@ -54,7 +54,7 @@ function dispararConversionYRedirigir({ url, eventName, newTab = true }) {
   }
 }
 
-function IsotipoMonacoM({ className = "w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32" }) {
+function IsotipoMonacoM({ className = "w-20 h-20 sm:w-32 sm:h-32 md:w-36 md:h-36" }) {
   return (
     <svg
       viewBox="0 0 200 200"
@@ -137,7 +137,7 @@ const TRABAJOS_REALIZADOS = [
   },
   {
     beforeSrc: "/images/antes7.jfif",
-    afterSrc: "/images/despues7.jpeg",
+    afterSrc: "/images/despues7.jpg",
     tag: "Comercial",
     title: "Cortina de Reja en Frente Comercial",
     description: "Protección de vidriera y acceso en tono verde",
@@ -157,7 +157,14 @@ const TRABAJOS_REALIZADOS = [
 
 export default function MonacoCortinasPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [globosRevelados, setGlobosRevelados] = useState(true)
+  const [globosRevelados, setGlobosRevelados] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setGlobosRevelados(true)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [])
 
   const handleLlamar = () => {
     setIsMobileMenuOpen(false)
@@ -178,7 +185,7 @@ export default function MonacoCortinasPage() {
   }
 
   return (
-    <div id="top" className="min-h-screen w-full overflow-x-hidden bg-slate-950 text-gray-900">
+    <div id="top" className="min-h-screen w-full overflow-x-hidden bg-white text-gray-900">
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <nav
           aria-label="Navegación principal"
@@ -268,28 +275,16 @@ export default function MonacoCortinasPage() {
       </header>
 
       <main className="pt-12 lg:pt-14">
-        <section
+        <div
           onMouseEnter={() => setGlobosRevelados(true)}
           onTouchStart={() => setGlobosRevelados(true)}
-          style={{
-            backgroundImage: `
-              radial-gradient(circle at 50% 42%, rgba(0, 150, 219, 0.22), transparent 58%),
-              repeating-linear-gradient(
-                180deg,
-                rgba(148, 163, 184, 0.04) 0px,
-                rgba(148, 163, 184, 0.04) 4px,
-                rgba(15, 23, 42, 0.25) 9px,
-                rgba(2, 6, 23, 0.45) 14px
-              )
-            `,
-          }}
-          className="relative w-full min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.5rem)] flex flex-col justify-between bg-slate-950 px-3.5 sm:px-6 lg:px-8 pt-4 pb-16 sm:py-8 overflow-hidden"
+          className="relative w-full min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.5rem)] flex flex-col justify-between gap-3 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-3 pb-14 lg:px-8 lg:py-10 overflow-hidden"
         >
           <style>{`
             @keyframes giroLogo3DFijo {
               0% {
                 opacity: 0;
-                transform: perspective(1200px) rotateY(-45deg) scale(0.92);
+                transform: perspective(1200px) rotateY(-45deg) scale(0.9);
               }
               16% {
                 opacity: 1;
@@ -326,9 +321,14 @@ export default function MonacoCortinasPage() {
             }
           `}</style>
 
-          <div className="relative z-10 max-w-5xl w-full mx-auto">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sky-500/20 blur-3xl left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          />
+
+          <div className="relative z-10 w-full lg:hidden">
             <GlobosServicios
-              grupo="superior"
+              fila="arriba"
               revelado={globosRevelados}
               onSelectServicio={(servicio) =>
                 handleWhatsApp(
@@ -338,41 +338,64 @@ export default function MonacoCortinasPage() {
             />
           </div>
 
-          <div className="relative z-20 my-auto py-4 flex flex-col items-center justify-center text-center px-2">
-            <div className="logo-3d-solo flex items-center justify-center drop-shadow-[0_18px_35px_rgba(0,150,219,0.35)]">
+          <div className="hidden lg:flex lg:col-span-3 relative z-10 justify-start">
+            <div className="w-full max-w-[240px]">
+              <GlobosServicios
+                lado="izquierda"
+                revelado={globosRevelados}
+                onSelectServicio={(servicio) =>
+                  handleWhatsApp(
+                    `Hola Mónaco, vengo de la web y quisiera consultar por *${servicio}* para pedir presupuesto.`
+                  )
+                }
+              />
+            </div>
+          </div>
+
+          <div className="pointer-events-none relative z-20 lg:col-span-6 my-auto py-2 lg:py-0 flex flex-col items-center justify-center text-center px-4">
+            <div className="logo-3d-solo flex items-center justify-center drop-shadow-[0_18px_35px_rgba(14,165,233,0.3)]">
               <IsotipoMonacoM />
             </div>
 
             <div className="texto-fijo-marca mt-3 sm:mt-4 flex flex-col items-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0096DB]/15 border border-[#0096DB]/35 px-3 py-0.5 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-sky-300 mb-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0096DB]" />
-                Fábrica Directa · Garantía Escrita
-              </span>
-
-              <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white uppercase">
-                Cortinas Metálicas <span className="text-[#0096DB]">Mónaco</span>
-              </h1>
-
-              <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm tracking-widest uppercase text-slate-300/90">
-                Fabricación · Instalación · Automatización
+              <p className="text-lg sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white uppercase">
+                Cortinas Metálicas <span className="text-sky-400">Mónaco</span>
               </p>
+              <span className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm tracking-widest uppercase text-slate-300/85">
+                Fabricación · Instalación · Automatización
+              </span>
+            </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleWhatsApp(MENSAJE_NAV_WP)}
-                  className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl bg-[#0096DB] hover:bg-[#0082be] text-white border border-sky-300/30 px-4 py-2 text-xs sm:text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(0,150,219,0.65)] transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  Pedir presupuesto rápido
-                </button>
-              </div>
+            <div className="relative z-10 w-full mt-3 lg:hidden">
+              <GlobosServicios
+                fila="medio"
+                revelado={globosRevelados}
+                onSelectServicio={(servicio) =>
+                  handleWhatsApp(
+                    `Hola Mónaco, vengo de la web y quisiera consultar por *${servicio}* para pedir presupuesto.`
+                  )
+                }
+              />
             </div>
           </div>
 
-          <div className="relative z-10 max-w-5xl w-full mx-auto">
+          <div className="hidden lg:flex lg:col-span-3 relative z-10 justify-end">
+            <div className="w-full max-w-[240px]">
+              <GlobosServicios
+                lado="derecha"
+                revelado={globosRevelados}
+                onSelectServicio={(servicio) =>
+                  handleWhatsApp(
+                    `Hola Mónaco, vengo de la web y quisiera consultar por *${servicio}* para pedir presupuesto.`
+                  )
+                }
+              />
+            </div>
+          </div>
+
+          <div className="relative z-10 w-full lg:hidden">
             <GlobosServicios
-              grupo="inferior"
+              fila="abajo"
               revelado={globosRevelados}
               onSelectServicio={(servicio) =>
                 handleWhatsApp(
@@ -381,7 +404,7 @@ export default function MonacoCortinasPage() {
               }
             />
           </div>
-        </section>
+        </div>
 
         <PasarelaProductos productos={PRODUCTOS} />
 
