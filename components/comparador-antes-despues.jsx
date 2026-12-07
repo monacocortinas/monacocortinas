@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react"
 import Image from "next/image"
-import { MoveHorizontal, ChevronDown, ChevronUp } from "lucide-react"
+import { MoveHorizontal } from "lucide-react"
 
 export default function ComparadorAntesDespues({
   imagenAntes,
@@ -13,7 +13,6 @@ export default function ComparadorAntesDespues({
   detalleTrabajo,
 }) {
   const [posicion, setPosicion] = useState(50)
-  const [verDetalle, setVerDetalle] = useState(false)
   const contenedorRef = useRef(null)
 
   const actualizarPosicion = (clientX) => {
@@ -107,42 +106,32 @@ export default function ComparadorAntesDespues({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-sky-300 border border-sky-400/25">
-                {rubro}
-              </span>
-              <span className="text-[11px] text-slate-400">
-                Deslizá para comparar
-              </span>
-            </div>
-
-            <h3 className="text-sm sm:text-lg font-bold text-white leading-snug">
-              {titulo}
-            </h3>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setVerDetalle((prev) => !prev)}
-            aria-expanded={verDetalle}
-            className="w-full sm:w-auto min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-[#0096DB]/20 text-sky-300 hover:text-white border border-slate-700 hover:border-[#0096DB]/70 px-3 py-1.5 text-xs font-semibold transition-colors duration-200 flex-shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0096DB]"
-          >
-            <span>{verDetalle ? "Ocultar" : "Ver qué se hizo"}</span>
-            {verDetalle ? (
-              <ChevronUp className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" />
-            )}
-          </button>
+      <div className="flex flex-1 flex-col justify-start p-3.5 sm:p-5">
+        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+          <span className="inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-sky-300 border border-sky-400/25">
+            {rubro}
+          </span>
+          <span className="text-[11px] text-slate-400">
+            Deslizá para comparar
+          </span>
         </div>
 
-        {verDetalle && (
-          <div className="mt-3 pt-3 border-t border-slate-800/90 text-xs sm:text-sm space-y-1.5">
-            <p className="font-semibold text-sky-300">{descripcion}</p>
-            <p className="text-slate-300 leading-relaxed">{detalleTrabajo}</p>
+        <h3 className="text-sm sm:text-lg font-bold text-white leading-snug">
+          {titulo}
+        </h3>
+
+        {(descripcion || detalleTrabajo) && (
+          <div className="mt-1.5 text-xs sm:text-sm space-y-1">
+            {descripcion && (
+              <p className="font-semibold text-sky-300 leading-snug">
+                {descripcion}
+              </p>
+            )}
+            {detalleTrabajo && (
+              <p className="text-slate-300 leading-relaxed">
+                {detalleTrabajo}
+              </p>
+            )}
           </div>
         )}
       </div>

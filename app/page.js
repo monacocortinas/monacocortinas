@@ -137,9 +137,9 @@ const TRABAJOS_REALIZADOS = [
   },
   {
     beforeSrc: "/images/antes7.jfif",
-    afterSrc: "/images/despues7.jpg",
+    afterSrc: "/images/despues7.jpeg",
     tag: "Comercial",
-    title: "Cortina de Reja en Frente Comercial",
+    title: "Cortina Americana en Frente Comercial",
     description: "Protección de vidriera y acceso en tono verde",
     detalle:
       "Se instaló una cortina metálica de malla/reja a medida con terminación en verde a tono con el frente, brindando seguridad sobre la puerta y los paños vidriados y conservando la visibilidad del local.",

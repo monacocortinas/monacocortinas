@@ -51,8 +51,8 @@ export const PRODUCTOS = [
       "Motor tubular de última generación 220V/380V con control remoto multifrecuencia, sensor de obstáculos, freno electromagnético, encoder de posición y garantía extendida de 3 años. Compatible con domótica y app móvil.",
     price: 180000,
     estimatedPrice: "Desde $180.000",
-    imagen: "/images/motor-automatico.jpg",
-    image: "/images/motor-automatico.jpg",
+    imagen: "/images/motor-automatico.jpeg",
+    image: "/images/motor-automatico.jpeg",
     category: "Accesorios",
   },
   {
@@ -79,8 +79,8 @@ export const PRODUCTOS = [
       "Cortina metálica con microperforaciones estratégicas que permite ventilación natural manteniendo máxima seguridad. Ideal para locales que requieren circulación de aire: panaderías, restaurants y talleres mecánicos.",
     price: 0,
     estimatedPrice: "Consultar por metro cuadrado",
-    imagen: "/images/cortina-microperforada.jpg",
-    image: "/images/cortina-microperforada.jpg",
+    imagen: "/images/microperforadaa.jpg",
+    image: "/images/microperforadaa.jpg",
     category: "Comercial",
   },
 ]
