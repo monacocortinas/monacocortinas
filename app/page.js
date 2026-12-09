@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import ReproductorMusica from "@/components/reproductor-musica"
-import Image from "next/image"
 import GlobosServicios from "@/components/globos-servicios"
 import PasarelaProductos from "@/components/pasarela-productos"
 import ComparadorAntesDespues from "@/components/comparador-antes-despues"
@@ -15,6 +14,14 @@ const TELEFONO_TEL = "+5491144393030"
 const GOOGLE_ADS_ID = "AW-17509790251"
 const MENSAJE_NAV_WP =
   "Vengo de la Web de Mónaco, me interesaría comprarles y pedir presupuesto."
+
+const DEV_LINKEDIN_URL = "https://www.linkedin.com/in/anabela-parareda-653523229/"
+const DEV_INSTAGRAM_URL = "https://www.instagram.com/xaepsxart"
+const DEV_WHATSAPP_URL =
+  "https://wa.me/5491173673380?text=" +
+  encodeURIComponent(
+    "Hola Anabela, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
+  )
 
 function crearUrlWhatsApp(mensaje = MENSAJE_NAV_WP) {
   return `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(mensaje)}`
@@ -158,9 +165,10 @@ const TRABAJOS_REALIZADOS = [
 export default function MonacoCortinasPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [globosRevelados, setGlobosRevelados] = useState(false)
-  const [logoError, setLogoError] = useState(false)
+  const [anioActual, setAnioActual] = useState(2026)
 
   useEffect(() => {
+    setAnioActual(new Date().getFullYear())
     const timer = setTimeout(() => {
       setGlobosRevelados(true)
     }, 350)
@@ -204,26 +212,10 @@ export default function MonacoCortinasPage() {
                   window.scrollTo({ top: 0, behavior: "smooth" })
                 }}
               >
-                {!logoError ? (
-                  <Image
-                    src="/images/logo-monaco.webp"
-                    alt="Mónaco Cortinas Metálicas"
-                    className="h-7 lg:h-9 w-auto cursor-pointer object-contain"
-                    width={120}
-                    height={36}
-                    priority
-                    unoptimized
-                    sizes="(max-width: 768px) 75px, 100px"
-                    onError={() => setLogoError(true)}
-                  />
-                ) : (
-                  <span className="inline-flex items-center gap-2">
-                    <IsotipoMonacoM className="h-7 w-7 lg:h-8 lg:w-8 flex-shrink-0" />
-                    <span className="text-xs lg:text-sm font-extrabold tracking-wide text-slate-900 uppercase">
-                      Mónaco
-                    </span>
-                  </span>
-                )}
+                <IsotipoMonacoM className="h-7 w-7 lg:h-9 lg:w-9 flex-shrink-0" />
+                <span className="text-xs lg:text-sm font-extrabold tracking-wide text-slate-900 uppercase">
+                  Mónaco
+                </span>
               </a>
             </div>
 
@@ -485,12 +477,12 @@ export default function MonacoCortinasPage() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-center md:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center text-center md:text-left">
             <div className="md:col-span-6 flex flex-col items-center md:items-start">
               <div className="flex items-center gap-3">
                 <IsotipoMonacoM className="w-10 h-10 flex-shrink-0" />
                 <div>
-                  <p className="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">
+                  <p className="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase leading-tight">
                     Fca. <span className="text-[#0096DB]">Mónaco</span>
                   </p>
                   <p className="text-[11px] uppercase tracking-widest text-sky-300/80 font-semibold">
@@ -532,9 +524,49 @@ export default function MonacoCortinasPage() {
             </div>
           </div>
 
-          <div className="mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 text-center">
-            <p>© {new Date().getFullYear()} Fca. Mónaco. Todos los derechos reservados.</p>
-            <p className="text-slate-500">Fábrica de Cortinas Metálicas Mónaco</p>
+          <div className="mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
+            <p>© {anioActual} Fca. Mónaco. Todos los derechos reservados.</p>
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2.5 gap-y-1 text-slate-400">
+              <span>
+                Desarrollo web:{" "}
+                <span className="text-slate-200 font-semibold">
+                  Anabela Parareda
+                </span>
+              </span>
+              <span className="text-slate-600" aria-hidden="true">
+                |
+              </span>
+              <a
+                href={DEV_LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-sky-300 transition-colors"
+              >
+                LinkedIn
+              </a>
+              <span className="text-slate-600" aria-hidden="true">
+                |
+              </span>
+              <a
+                href={DEV_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-sky-300 transition-colors"
+              >
+                Instagram
+              </a>
+              <span className="text-slate-600" aria-hidden="true">
+                |
+              </span>
+              <a
+                href={DEV_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-sky-300 transition-colors"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </footer>

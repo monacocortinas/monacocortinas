@@ -468,7 +468,7 @@ export function AdvancedSEOHead() {
                 url: "https://monacocortinas.com",
                 logo: {
                   "@type": "ImageObject",
-                  url: "/images/logo-monaco.webp",
+                  url: "/public/logo-monaco.webp",
                   width: 300,
                   height: 100,
                   caption: "Logo oficial de Mónaco Cortinas Metálicas",
