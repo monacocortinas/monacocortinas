@@ -92,7 +92,6 @@ export default function PasarelaProductos({ productos = [] }) {
       return
     }
 
-    // Leer el scrollLeft real actual para evitar desfasajes
     let actual = el.scrollLeft
 
     if (actual >= tercio * 2) {
@@ -163,7 +162,6 @@ export default function PasarelaProductos({ productos = [] }) {
           el.scrollLeft = posicionExactaRef.current
           mantenerEnVentanaCentral(el)
         } else {
-          // Mantiene la referencia exacta sincronizada con la posición detenida
           posicionExactaRef.current = el.scrollLeft
         }
       }
@@ -215,7 +213,7 @@ export default function PasarelaProductos({ productos = [] }) {
         }
       `}</style>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="mb-5 sm:mb-6 text-center">
           <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-gray-900 leading-tight">
             Productos destacados
@@ -225,13 +223,17 @@ export default function PasarelaProductos({ productos = [] }) {
           </p>
         </div>
 
-        <div className="relative flex items-center">
+        <div
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className="relative flex items-center"
+        >
           {productos.length > 1 && (
             <button
               type="button"
               onClick={() => moverCarrusel("izq")}
               aria-label="Productos anteriores"
-              className="z-20 mr-1.5 sm:mr-2 flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-md transition-all cursor-pointer"
+              className="absolute left-2 sm:left-3 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-lg transition-all cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -239,9 +241,7 @@ export default function PasarelaProductos({ productos = [] }) {
 
           <div
             ref={trackRef}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            className="carrusel-sin-barra flex flex-1 gap-4 overflow-x-auto overflow-y-hidden"
+            className="carrusel-sin-barra flex w-full gap-4 overflow-x-auto overflow-y-hidden"
           >
             {listaLoop.map((producto, idx) => {
               const nombre = producto?.name || producto?.nombre || `Producto ${idx + 1}`
@@ -313,7 +313,7 @@ export default function PasarelaProductos({ productos = [] }) {
               type="button"
               onClick={() => moverCarrusel("der")}
               aria-label="Siguientes productos"
-              className="z-20 ml-1.5 sm:ml-2 flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-md transition-all cursor-pointer"
+              className="absolute right-2 sm:right-3 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-lg transition-all cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

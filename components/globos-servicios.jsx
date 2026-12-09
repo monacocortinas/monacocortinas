@@ -33,7 +33,7 @@ function TarjetaGlobo({ label, icon: Icon, onClick }) {
       onClick={onClick}
       className="group flex flex-col items-center justify-center gap-1.5 lg:gap-2 rounded-2xl lg:rounded-3xl bg-slate-900/75 hover:bg-slate-900/95 border border-slate-800/80 lg:border-slate-700/60 hover:border-[#0096DB]/60 px-2 py-2 sm:px-3 sm:py-3 lg:px-5 lg:py-4 text-center shadow-md lg:shadow-lg transition-all cursor-pointer w-full"
     >
-      <span className="flex h-7 w-7 sm:h-9 sm:w-9 lg:h-11 lg:w-11 items-center justify-center rounded-full bg-[#0096DB]/15 border border-[#0096DB]/30 text-[#0096DB] group-hover:bg-[#0096DB]/25 transition-all">
+      <span className="flex h-7 w-7 sm:h-9 sm:w-9 lg:h-11 lg:w-11 items-center justify-center rounded-full bg-[#0096DB]/15 border border-[#0096DB]/30 text-[#0096DB] group-hover:bg-[#0096DB]/25 transition-all flex-shrink-0">
         <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" />
       </span>
       <span className="text-[10px] sm:text-xs lg:text-sm font-semibold text-slate-100 group-hover:text-white leading-tight break-words">

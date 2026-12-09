@@ -158,6 +158,7 @@ const TRABAJOS_REALIZADOS = [
 export default function MonacoCortinasPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [globosRevelados, setGlobosRevelados] = useState(false)
+  const [logoError, setLogoError] = useState(false)
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -189,29 +190,40 @@ export default function MonacoCortinasPage() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <nav
           aria-label="Navegación principal"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
           <div className="flex items-center justify-between h-12 lg:h-14 w-full">
             <div className="flex items-center justify-start flex-shrink-0">
               <a
                 href="#top"
                 aria-label="Inicio - Mónaco Cortinas Metálicas"
-                className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="inline-flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 onClick={(e) => {
                   e.preventDefault()
                   setIsMobileMenuOpen(false)
                   window.scrollTo({ top: 0, behavior: "smooth" })
                 }}
               >
-                <Image
-                  src="/images/logo-monaco.webp"
-                  alt="Mónaco Cortinas Metálicas"
-                  className="h-7 lg:h-9 w-auto cursor-pointer"
-                  width={120}
-                  height={36}
-                  priority
-                  sizes="(max-width: 768px) 75px, 100px"
-                />
+                {!logoError ? (
+                  <Image
+                    src="/images/logo-monaco.webp"
+                    alt="Mónaco Cortinas Metálicas"
+                    className="h-7 lg:h-9 w-auto cursor-pointer object-contain"
+                    width={120}
+                    height={36}
+                    priority
+                    unoptimized
+                    sizes="(max-width: 768px) 75px, 100px"
+                    onError={() => setLogoError(true)}
+                  />
+                ) : (
+                  <span className="inline-flex items-center gap-2">
+                    <IsotipoMonacoM className="h-7 w-7 lg:h-8 lg:w-8 flex-shrink-0" />
+                    <span className="text-xs lg:text-sm font-extrabold tracking-wide text-slate-900 uppercase">
+                      Mónaco
+                    </span>
+                  </span>
+                )}
               </a>
             </div>
 
@@ -278,7 +290,7 @@ export default function MonacoCortinasPage() {
         <div
           onMouseEnter={() => setGlobosRevelados(true)}
           onTouchStart={() => setGlobosRevelados(true)}
-          className="relative w-full min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.5rem)] flex flex-col justify-between gap-3 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-3 pb-14 lg:px-8 lg:py-10 overflow-hidden"
+          className="relative w-full min-h-[540px] lg:min-h-[600px] flex flex-col justify-between gap-3 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-3 pb-10 lg:px-8 lg:py-12 overflow-x-clip"
         >
           <style>{`
             @keyframes giroLogo3DFijo {
@@ -339,7 +351,7 @@ export default function MonacoCortinasPage() {
           </div>
 
           <div className="hidden lg:flex lg:col-span-3 relative z-10 justify-start">
-            <div className="w-full max-w-[240px]">
+            <div className="w-full max-w-[230px]">
               <GlobosServicios
                 lado="izquierda"
                 revelado={globosRevelados}
@@ -354,7 +366,7 @@ export default function MonacoCortinasPage() {
 
           <div className="pointer-events-none relative z-20 lg:col-span-6 my-auto py-2 lg:py-0 flex flex-col items-center justify-center text-center px-4">
             <div className="logo-3d-solo flex items-center justify-center drop-shadow-[0_18px_35px_rgba(14,165,233,0.3)]">
-              <IsotipoMonacoM />
+              <IsotipoMonacoM className="w-20 h-20 sm:w-32 sm:h-32 lg:w-36 lg:h-36 flex-shrink-0" />
             </div>
 
             <div className="texto-fijo-marca mt-3 sm:mt-4 flex flex-col items-center">
@@ -380,7 +392,7 @@ export default function MonacoCortinasPage() {
           </div>
 
           <div className="hidden lg:flex lg:col-span-3 relative z-10 justify-end">
-            <div className="w-full max-w-[240px]">
+            <div className="w-full max-w-[230px]">
               <GlobosServicios
                 lado="derecha"
                 revelado={globosRevelados}
@@ -411,7 +423,7 @@ export default function MonacoCortinasPage() {
         <section
           id="galeria"
           aria-label="Trabajos realizados"
-          className="relative w-full bg-slate-950 text-white border-t border-slate-800 py-10 sm:py-16 overflow-hidden"
+          className="relative w-full bg-slate-950 text-white border-t border-slate-800 py-10 sm:py-16 overflow-x-clip"
           style={{
             backgroundImage: `
               radial-gradient(circle at 50% 0%, rgba(0, 150, 219, 0.14), transparent 55%),
@@ -453,7 +465,7 @@ export default function MonacoCortinasPage() {
       </main>
 
       <footer
-        className="relative w-full bg-slate-950 text-slate-300 border-t border-slate-800/90 overflow-hidden"
+        className="relative w-full bg-slate-950 text-slate-300 border-t border-slate-800/90 overflow-x-clip"
         style={{
           backgroundImage: `
             radial-gradient(circle at 50% 0%, rgba(0, 150, 219, 0.16), transparent 60%),
