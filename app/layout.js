@@ -1,4 +1,5 @@
 import "./globals.css"
+import Script from "next/script";
 import { AdvancedSEOHead } from "@/components/seo/advanced-seo-head"
 import { PerformanceOptimizer } from "@/components/seo/performance-optimizer"
 import { Analytics } from "@vercel/analytics/next"
@@ -423,6 +424,19 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" className="antialiased">
       <head>
+        <Script
+    src="https://www.googletagmanager.com/gtag/js?id=AW-17509790251"
+    strategy="afterInteractive"
+  />
+  <Script id="google-ads-tag" strategy="afterInteractive">
+    {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17509790251');
+    `}
+  </Script>
+        
         <link rel="canonical" href="https://monacocortinas.com" />
 
         <link
