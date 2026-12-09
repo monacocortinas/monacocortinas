@@ -310,7 +310,7 @@ export const metadata = {
   category: "Construcción, Seguridad y Herrería Especializada",
   classification: "Fabricación e Instalación de Cortinas Metálicas Premium",
   robots: {
-    index: true,
+    index: false,
     follow: true,
     nocache: false,
     googleBot: {
