@@ -15,12 +15,13 @@ const GOOGLE_ADS_ID = "AW-17509790251"
 const MENSAJE_NAV_WP =
   "Vengo de la Web de Mónaco, me interesaría comprarles y pedir presupuesto."
 
+const LOGO_MONACO_WEBP = "/logo-monaco.webp"
+
 const DEV_LINKEDIN_URL = "https://www.linkedin.com/in/anabela-parareda-653523229/"
-const DEV_INSTAGRAM_URL = "https://www.instagram.com/xaepsxart"
 const DEV_WHATSAPP_URL =
   "https://wa.me/5491173673380?text=" +
   encodeURIComponent(
-    "Hola Anabela, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
+    "Hola xaepsx, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
   )
 
 function crearUrlWhatsApp(mensaje = MENSAJE_NAV_WP) {
@@ -166,6 +167,7 @@ export default function MonacoCortinasPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [globosRevelados, setGlobosRevelados] = useState(false)
   const [anioActual, setAnioActual] = useState(2026)
+  const [errorLogoHeader, setErrorLogoHeader] = useState(false)
 
   useEffect(() => {
     setAnioActual(new Date().getFullYear())
@@ -198,24 +200,35 @@ export default function MonacoCortinasPage() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <nav
           aria-label="Navegación principal"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8"
         >
           <div className="flex items-center justify-between h-12 lg:h-14 w-full">
-            <div className="flex items-center justify-start flex-shrink-0">
+            <div className="flex items-center justify-start flex-shrink-0 min-w-0">
               <a
                 href="#top"
-                aria-label="Inicio - Mónaco Cortinas Metálicas"
-                className="inline-flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                aria-label="Inicio - Monaco Fca. de Cortinas Metalicas"
+                className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 onClick={(e) => {
                   e.preventDefault()
                   setIsMobileMenuOpen(false)
                   window.scrollTo({ top: 0, behavior: "smooth" })
                 }}
               >
-                <IsotipoMonacoM className="h-7 w-7 lg:h-9 lg:w-9 flex-shrink-0" />
-                <span className="text-xs lg:text-sm font-extrabold tracking-wide text-slate-900 uppercase">
-                  Mónaco
-                </span>
+                {errorLogoHeader ? (
+                  <span className="inline-flex items-center gap-2">
+                    <IsotipoMonacoM className="h-7 w-7 lg:h-9 lg:w-9 flex-shrink-0" />
+                    <span className="text-xs lg:text-sm font-extrabold tracking-wide text-slate-900 uppercase">
+                      Mónaco
+                    </span>
+                  </span>
+                ) : (
+                  <img
+                    src={LOGO_MONACO_WEBP}
+                    alt="Monaco Fca. de Cortinas Metalicas"
+                    onError={() => setErrorLogoHeader(true)}
+                    className="h-8 sm:h-9 lg:h-10 w-auto max-w-[190px] sm:max-w-[230px] object-contain flex-shrink-0"
+                  />
+                )}
               </a>
             </div>
 
@@ -282,7 +295,7 @@ export default function MonacoCortinasPage() {
         <div
           onMouseEnter={() => setGlobosRevelados(true)}
           onTouchStart={() => setGlobosRevelados(true)}
-          className="relative w-full min-h-[540px] lg:min-h-[600px] flex flex-col justify-between gap-3 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-3 pb-10 lg:px-8 lg:py-12 overflow-x-clip"
+          className="relative w-full min-h-[450px] sm:min-h-[520px] lg:min-h-[calc(100vh-3.5rem)] lg:max-h-[760px] flex flex-col justify-between items-center gap-3 sm:gap-4 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-3 pb-6 sm:pb-10 lg:max-w-none lg:px-8 lg:py-10 overflow-x-clip"
         >
           <style>{`
             @keyframes giroLogo3DFijo {
@@ -327,10 +340,10 @@ export default function MonacoCortinasPage() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sky-500/20 blur-3xl left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="pointer-events-none absolute w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-sky-500/20 blur-3xl left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           />
 
-          <div className="relative z-10 w-full lg:hidden">
+          <div className="relative z-10 w-full flex justify-center lg:hidden">
             <GlobosServicios
               fila="arriba"
               revelado={globosRevelados}
@@ -342,8 +355,8 @@ export default function MonacoCortinasPage() {
             />
           </div>
 
-          <div className="hidden lg:flex lg:col-span-3 relative z-10 justify-start">
-            <div className="w-full max-w-[230px]">
+          <div className="hidden lg:flex lg:col-span-3 relative z-10 items-center justify-center h-full">
+            <div className="w-full max-w-[240px] xl:max-w-[260px] mx-auto flex justify-center">
               <GlobosServicios
                 lado="izquierda"
                 revelado={globosRevelados}
@@ -356,35 +369,23 @@ export default function MonacoCortinasPage() {
             </div>
           </div>
 
-          <div className="pointer-events-none relative z-20 lg:col-span-6 my-auto py-2 lg:py-0 flex flex-col items-center justify-center text-center px-4">
-            <div className="logo-3d-solo flex items-center justify-center drop-shadow-[0_18px_35px_rgba(14,165,233,0.3)]">
-              <IsotipoMonacoM className="w-20 h-20 sm:w-32 sm:h-32 lg:w-36 lg:h-36 flex-shrink-0" />
+          <div className="pointer-events-none relative z-20 lg:col-span-6 my-auto py-1 sm:py-2 lg:py-0 flex flex-col items-center justify-center text-center mx-auto px-2 sm:px-6">
+            <div className="logo-3d-solo flex items-center justify-center mx-auto drop-shadow-[0_18px_35px_rgba(14,165,233,0.3)]">
+              <IsotipoMonacoM className="w-16 h-16 sm:w-32 sm:h-32 lg:w-32 lg:h-32 xl:w-36 xl:h-36 flex-shrink-0" />
             </div>
 
-            <div className="texto-fijo-marca mt-3 sm:mt-4 flex flex-col items-center">
-              <p className="text-lg sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white uppercase">
+            <div className="texto-fijo-marca mt-2.5 sm:mt-4 flex flex-col items-center text-center">
+              <p className="text-base sm:text-3xl lg:text-[2.15rem] xl:text-4xl font-extrabold tracking-tight text-white uppercase leading-tight">
                 Cortinas Metálicas <span className="text-sky-400">Mónaco</span>
               </p>
-              <span className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm tracking-widest uppercase text-slate-300/85">
+              <span className="mt-1 sm:mt-1.5 text-[10px] sm:text-xs xl:text-sm tracking-widest uppercase text-slate-300/85">
                 Fabricación · Instalación · Automatización
               </span>
             </div>
-
-            <div className="relative z-10 w-full mt-3 lg:hidden">
-              <GlobosServicios
-                fila="medio"
-                revelado={globosRevelados}
-                onSelectServicio={(servicio) =>
-                  handleWhatsApp(
-                    `Hola Mónaco, vengo de la web y quisiera consultar por *${servicio}* para pedir presupuesto.`
-                  )
-                }
-              />
-            </div>
           </div>
 
-          <div className="hidden lg:flex lg:col-span-3 relative z-10 justify-end">
-            <div className="w-full max-w-[230px]">
+          <div className="hidden lg:flex lg:col-span-3 relative z-10 items-center justify-center h-full">
+            <div className="w-full max-w-[240px] xl:max-w-[260px] mx-auto flex justify-center">
               <GlobosServicios
                 lado="derecha"
                 revelado={globosRevelados}
@@ -397,7 +398,7 @@ export default function MonacoCortinasPage() {
             </div>
           </div>
 
-          <div className="relative z-10 w-full lg:hidden">
+          <div className="relative z-10 w-full flex justify-center lg:hidden">
             <GlobosServicios
               fila="abajo"
               revelado={globosRevelados}
@@ -415,7 +416,7 @@ export default function MonacoCortinasPage() {
         <section
           id="galeria"
           aria-label="Trabajos realizados"
-          className="relative w-full bg-slate-950 text-white border-t border-slate-800 py-10 sm:py-16 overflow-x-clip"
+          className="relative w-full bg-slate-950 text-white border-t border-slate-800 py-8 sm:py-16 overflow-x-clip"
           style={{
             backgroundImage: `
               radial-gradient(circle at 50% 0%, rgba(0, 150, 219, 0.14), transparent 55%),
@@ -429,17 +430,17 @@ export default function MonacoCortinasPage() {
             `,
           }}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="mb-6 sm:mb-10 text-center">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+            <div className="mb-5 sm:mb-10 text-center">
               <h2 className="text-lg sm:text-3xl font-extrabold tracking-tight text-white leading-tight drop-shadow">
                 Trabajos realizados
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-slate-300/90 max-w-2xl mx-auto">
+              <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-300/90 max-w-2xl mx-auto">
                 Mové la barra central en cada obra para comparar el antes y el después de nuestras instalaciones residenciales, comerciales e industriales.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
               {TRABAJOS_REALIZADOS.map((item, index) => (
                 <ComparadorAntesDespues
                   key={index}
@@ -457,7 +458,7 @@ export default function MonacoCortinasPage() {
       </main>
 
       <footer
-        className="relative w-full bg-slate-950 text-slate-300 border-t border-slate-800/90 overflow-x-clip"
+        className="relative w-full bg-slate-950 text-slate-300 border-t border-slate-800/90 overflow-x-clip pb-16 sm:pb-6"
         style={{
           backgroundImage: `
             radial-gradient(circle at 50% 0%, rgba(0, 150, 219, 0.16), transparent 60%),
@@ -476,11 +477,11 @@ export default function MonacoCortinasPage() {
           className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#0096DB]/80 to-transparent"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center text-center md:text-left">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-6 items-center text-center md:text-left">
             <div className="md:col-span-6 flex flex-col items-center md:items-start">
               <div className="flex items-center gap-3">
-                <IsotipoMonacoM className="w-10 h-10 flex-shrink-0" />
+                <IsotipoMonacoM className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0" />
                 <div>
                   <p className="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase leading-tight">
                     Fca. <span className="text-[#0096DB]">Mónaco</span>
@@ -490,16 +491,16 @@ export default function MonacoCortinasPage() {
                   </p>
                 </div>
               </div>
-              <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+              <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
                 Fabricación a medida, reparación, colocación y automatización de cortinas metálicas residenciales, comerciales e industriales.
               </p>
             </div>
 
             <div className="md:col-span-6 flex flex-col items-center md:items-end">
-              <span className="text-xs font-bold uppercase tracking-wider text-white mb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-white mb-2.5 sm:mb-3">
                 Presupuestos y atención
               </span>
-              <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
+              <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-2.5">
                 <button
                   type="button"
                   onClick={handleLlamar}
@@ -517,20 +518,20 @@ export default function MonacoCortinasPage() {
                   Consultar por WhatsApp
                 </button>
               </div>
-              <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+              <div className="mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#0096DB]" />
                 <span>Atención directa de fábrica</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
+          <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
             <p>© {anioActual} Fca. Mónaco. Todos los derechos reservados.</p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2.5 gap-y-1 text-slate-400">
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2 gap-y-1 text-slate-400">
               <span>
                 Desarrollo web:{" "}
                 <span className="text-slate-200 font-semibold">
-                  Anabela Parareda
+                  xaepsx
                 </span>
               </span>
               <span className="text-slate-600" aria-hidden="true">
@@ -543,17 +544,6 @@ export default function MonacoCortinasPage() {
                 className="hover:text-sky-300 transition-colors"
               >
                 LinkedIn
-              </a>
-              <span className="text-slate-600" aria-hidden="true">
-                |
-              </span>
-              <a
-                href={DEV_INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-sky-300 transition-colors"
-              >
-                Instagram
               </a>
               <span className="text-slate-600" aria-hidden="true">
                 |

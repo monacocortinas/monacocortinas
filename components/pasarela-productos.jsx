@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { MessageCircle, ChevronLeft, ChevronRight } from "lucide-react"
+import { MessageCircle, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react"
 
 const TELEFONO_WP = "5491144393030"
 const GOOGLE_ADS_ID = "AW-17509790251"
@@ -51,6 +51,34 @@ export default function PasarelaProductos({ productos = [] }) {
   const pausadoFlechaRef = useRef(false)
   const timerFlechaRef = useRef(null)
 
+  const [tarjetasExpandidas, setTarjetasExpandidas] = useState({})
+
+  const alternarDescripcion = (claveTarjeta) => {
+    const el = trackRef.current
+    if (el) {
+      posicionExactaRef.current = el.scrollLeft
+    }
+
+    setTarjetasExpandidas((prev) => {
+      const seraExpandida = !prev[claveTarjeta]
+
+      if (seraExpandida) {
+        activarPausaFlecha()
+      } else {
+        if (timerFlechaRef.current !== null) {
+          window.clearTimeout(timerFlechaRef.current)
+          timerFlechaRef.current = null
+        }
+        pausadoFlechaRef.current = false
+      }
+
+      return {
+        ...prev,
+        [claveTarjeta]: seraExpandida,
+      }
+    })
+  }
+
   const esMotor = (producto) => {
     const texto =
       `${producto?.name || ""} ${producto?.nombre || ""} ${producto?.category || ""} ${producto?.categoria || ""}`.toLowerCase()
@@ -74,10 +102,16 @@ export default function PasarelaProductos({ productos = [] }) {
     productos.length > 1 ? [...productos, ...productos, ...productos] : productos
 
   const obtenerAnchoPaso = () => {
-    if (typeof window === "undefined") return 304
-    const anchoTarjeta = window.innerWidth < 640 ? 256 : 288
+    const el = trackRef.current
     const gap = 16
-    return anchoTarjeta + gap
+    if (el) {
+      const primeraTarjeta = el.querySelector("[data-tarjeta-producto]")
+      if (primeraTarjeta) {
+        return primeraTarjeta.getBoundingClientRect().width + gap
+      }
+    }
+    if (typeof window === "undefined") return 304
+    return (window.innerWidth < 640 ? 260 : 288) + gap
   }
 
   const mantenerEnVentanaCentral = (el) => {
@@ -113,7 +147,7 @@ export default function PasarelaProductos({ productos = [] }) {
     timerFlechaRef.current = window.setTimeout(() => {
       pausadoFlechaRef.current = false
       timerFlechaRef.current = null
-    }, 1200)
+    }, 1800)
   }
 
   const moverCarrusel = (direccion) => {
@@ -133,7 +167,7 @@ export default function PasarelaProductos({ productos = [] }) {
 
     inicializadoRef.current = false
     deltaPendienteRef.current = 0
-    const velocidadAutoPorFrame = 1.4
+    const velocidadAutoPorFrame = 1.2
 
     const tick = () => {
       if (!el) return
@@ -201,7 +235,7 @@ export default function PasarelaProductos({ productos = [] }) {
     <section
       id="productos-destacados"
       aria-label="Productos destacados"
-      className="relative pt-4 pb-10 sm:pt-6 sm:pb-12 bg-white border-t border-b border-gray-200"
+      className="relative pt-5 pb-9 sm:pt-6 sm:pb-12 bg-white border-t border-b border-gray-200"
     >
       <style jsx>{`
         .carrusel-sin-barra {
@@ -211,10 +245,17 @@ export default function PasarelaProductos({ productos = [] }) {
         .carrusel-sin-barra::-webkit-scrollbar {
           display: none;
         }
+        .descripcion-sin-barra {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+        .descripcion-sin-barra::-webkit-scrollbar {
+          display: none;
+        }
       `}</style>
 
       <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
-        <div className="mb-5 sm:mb-6 text-center">
+        <div className="mb-4 sm:mb-6 text-center px-2">
           <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-gray-900 leading-tight">
             Productos destacados
           </h2>
@@ -233,17 +274,19 @@ export default function PasarelaProductos({ productos = [] }) {
               type="button"
               onClick={() => moverCarrusel("izq")}
               aria-label="Productos anteriores"
-              className="absolute left-2 sm:left-3 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-lg transition-all cursor-pointer"
+              className="absolute left-1.5 sm:left-3 z-20 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-lg transition-all cursor-pointer"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           )}
 
           <div
             ref={trackRef}
-            className="carrusel-sin-barra flex w-full gap-4 overflow-x-auto overflow-y-hidden"
+            className="carrusel-sin-barra flex w-full gap-4 overflow-x-auto overflow-y-hidden px-6 sm:px-2"
           >
             {listaLoop.map((producto, idx) => {
+              const claveTarjeta = `${producto?.id ?? "item"}-${idx}`
+              const estaExpandida = Boolean(tarjetasExpandidas[claveTarjeta])
               const nombre = producto?.name || producto?.nombre || `Producto ${idx + 1}`
               const badge = obtenerBadge(producto)
               const descripcion =
@@ -256,54 +299,111 @@ export default function PasarelaProductos({ productos = [] }) {
               const wpLink = obtenerLinkWp(producto)
 
               return (
-                <a
-                  key={`${producto?.id ?? "item"}-${idx}`}
-                  href={wpLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    dispararConversionYRedirigir({
-                      url: wpLink,
-                      eventName: "whatsapp_click",
-                      newTab: true,
-                    })
-                  }}
-                  onFocus={handleMouseEnter}
-                  onBlur={handleMouseLeave}
-                  onTouchStart={handleMouseEnter}
-                  aria-label={`Consultar por ${nombre} en WhatsApp`}
-                  className="group relative flex-shrink-0 w-64 sm:w-72 h-48 sm:h-56 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+                <div
+                  key={claveTarjeta}
+                  data-tarjeta-producto
+                  className="group relative flex-shrink-0 w-[calc(100vw-4.5rem)] max-w-[272px] sm:w-72 h-48 sm:h-56 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
                 >
+                  <a
+                    href={wpLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      dispararConversionYRedirigir({
+                        url: wpLink,
+                        eventName: "whatsapp_click",
+                        newTab: true,
+                      })
+                    }}
+                    aria-label={`Consultar por ${nombre} en WhatsApp`}
+                    className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+                  />
+
                   <Image
                     src={imagen}
                     alt={nombre}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 640px) 256px, 288px"
+                    className="object-cover"
+                    sizes="(max-width: 640px) 272px, 288px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent group-hover:from-black/90 group-hover:via-black/55 transition-colors duration-300" />
+
+                  <div
+                    className={`absolute inset-0 transition-all duration-300 ${
+                      estaExpandida
+                        ? "bg-gradient-to-t from-black/95 via-black/80 to-black/25"
+                        : "bg-gradient-to-t from-black/85 via-black/30 to-transparent"
+                    }`}
+                  />
 
                   {badge && (
-                    <span className="absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-slate-900/75 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white border border-white/15">
+                    <span className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center rounded-full bg-slate-900/85 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white border border-white/15">
                       {badge}
                     </span>
                   )}
 
-                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white">
-                    <div className="min-w-0">
-                      <span className="block font-semibold text-sm leading-tight line-clamp-1">
+                  <div className="pointer-events-none absolute inset-x-4 bottom-4 top-11 z-20 flex flex-col justify-end text-white">
+                    {estaExpandida && (
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="pointer-events-auto descripcion-sin-barra mb-2.5 max-h-24 sm:max-h-28 overflow-y-auto pr-0.5"
+                      >
+                        <p className="text-[11px] sm:text-xs text-white leading-relaxed whitespace-normal break-words drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                          {descripcion}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between gap-2.5">
+                      <span className="min-w-0 flex-1 font-semibold text-xs sm:text-sm leading-snug line-clamp-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                         {nombre}
                       </span>
-                      <span className="block text-xs text-gray-200 leading-snug mt-1 line-clamp-1 sm:max-h-0 sm:opacity-0 sm:group-hover:max-h-14 sm:group-hover:opacity-100 transition-all duration-300 sm:overflow-hidden sm:line-clamp-2">
-                        {descripcion}
-                      </span>
+
+                      <div className="pointer-events-auto flex items-center gap-1.5 flex-shrink-0">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            alternarDescripcion(claveTarjeta)
+                          }}
+                          aria-expanded={estaExpandida}
+                          aria-label={
+                            estaExpandida
+                              ? `Ocultar descripción de ${nombre}`
+                              : `Ver descripción de ${nombre}`
+                          }
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white border border-white/25 shadow-md transition-colors cursor-pointer"
+                        >
+                          <ChevronUp
+                            className={`w-4 h-4 transition-transform duration-300 ${
+                              estaExpandida ? "rotate-180" : "rotate-0"
+                            }`}
+                          />
+                        </button>
+
+                        <a
+                          href={wpLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            dispararConversionYRedirigir({
+                              url: wpLink,
+                              eventName: "whatsapp_click",
+                              newTab: true,
+                            })
+                          }}
+                          aria-label={`Consultar por ${nombre} por WhatsApp`}
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-600 hover:bg-green-500 shadow-md transition-colors"
+                        >
+                          <MessageCircle className="w-4 h-4 text-white" />
+                        </a>
+                      </div>
                     </div>
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-600 group-hover:bg-green-500 flex-shrink-0 shadow-md transition-colors">
-                      <MessageCircle className="w-4 h-4 text-white" />
-                    </span>
                   </div>
-                </a>
+                </div>
               )
             })}
           </div>
@@ -313,9 +413,9 @@ export default function PasarelaProductos({ productos = [] }) {
               type="button"
               onClick={() => moverCarrusel("der")}
               aria-label="Siguientes productos"
-              className="absolute right-2 sm:right-3 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-lg transition-all cursor-pointer"
+              className="absolute right-1.5 sm:right-3 z-20 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-slate-900/90 hover:bg-[#0096DB] text-white border border-slate-700/80 hover:border-sky-300/40 shadow-lg transition-all cursor-pointer"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           )}
         </div>
