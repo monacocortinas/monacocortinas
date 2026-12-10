@@ -144,7 +144,7 @@ const TRABAJOS_REALIZADOS = [
       "Se renovó el paño galvanizado y se reemplazó la puerta de escape oxidada por un conjunto reforzado con terminación en negro mate, bisagras resistentes y cerradura de seguridad.",
   },
   {
-    beforeSrc: "/images/antes7.jpeg",
+    beforeSrc: "/images/antes7.jfif",
     afterSrc: "/images/despues7.jpeg",
     tag: "Comercial",
     title: "Cortina Americana en Frente Comercial",
@@ -295,7 +295,7 @@ export default function MonacoCortinasPage() {
         <div
           onMouseEnter={() => setGlobosRevelados(true)}
           onTouchStart={() => setGlobosRevelados(true)}
-          className="relative w-full min-h-[450px] sm:min-h-[520px] lg:min-h-[calc(100vh-3.5rem)] lg:max-h-[760px] flex flex-col justify-between items-center gap-3 sm:gap-4 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-3 pb-6 sm:pb-10 lg:max-w-none lg:px-8 lg:py-10 overflow-x-clip"
+          className="relative w-full min-h-[calc(100dvh-3rem)] sm:min-h-[520px] lg:min-h-[calc(100vh-3.5rem)] lg:max-h-[760px] flex flex-col justify-between items-center gap-4 sm:gap-4 lg:grid lg:grid-cols-12 lg:items-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 px-3 pt-4 pb-5 sm:pb-10 lg:max-w-none lg:px-8 lg:py-10 overflow-x-clip"
         >
           <style>{`
             @keyframes giroLogo3DFijo {
@@ -371,11 +371,11 @@ export default function MonacoCortinasPage() {
 
           <div className="pointer-events-none relative z-20 lg:col-span-6 my-auto py-1 sm:py-2 lg:py-0 flex flex-col items-center justify-center text-center mx-auto px-2 sm:px-6">
             <div className="logo-3d-solo flex items-center justify-center mx-auto drop-shadow-[0_18px_35px_rgba(14,165,233,0.3)]">
-              <IsotipoMonacoM className="w-16 h-16 sm:w-32 sm:h-32 lg:w-32 lg:h-32 xl:w-36 xl:h-36 flex-shrink-0" />
+              <IsotipoMonacoM className="w-20 h-20 sm:w-32 sm:h-32 lg:w-32 lg:h-32 xl:w-36 xl:h-36 flex-shrink-0" />
             </div>
 
-            <div className="texto-fijo-marca mt-2.5 sm:mt-4 flex flex-col items-center text-center">
-              <p className="text-base sm:text-3xl lg:text-[2.15rem] xl:text-4xl font-extrabold tracking-tight text-white uppercase leading-tight">
+            <div className="texto-fijo-marca mt-3 sm:mt-4 flex flex-col items-center text-center">
+              <p className="text-lg sm:text-3xl lg:text-[2.15rem] xl:text-4xl font-extrabold tracking-tight text-white uppercase leading-tight">
                 Cortinas Metálicas <span className="text-sky-400">Mónaco</span>
               </p>
               <span className="mt-1 sm:mt-1.5 text-[10px] sm:text-xs xl:text-sm tracking-widest uppercase text-slate-300/85">
