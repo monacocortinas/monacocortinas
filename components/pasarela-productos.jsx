@@ -49,6 +49,7 @@ export default function PasarelaProductos({ productos = [] }) {
   const deltaPendienteRef = useRef(0)
   const pausadoHoverRef = useRef(false)
   const pausadoFlechaRef = useRef(false)
+  const expandidasSetRef = useRef(new Set())
   const timerFlechaRef = useRef(null)
 
   const [tarjetasExpandidas, setTarjetasExpandidas] = useState({})
@@ -59,18 +60,22 @@ export default function PasarelaProductos({ productos = [] }) {
       posicionExactaRef.current = el.scrollLeft
     }
 
+    if (timerFlechaRef.current !== null) {
+      window.clearTimeout(timerFlechaRef.current)
+      timerFlechaRef.current = null
+    }
+
     setTarjetasExpandidas((prev) => {
       const seraExpandida = !prev[claveTarjeta]
+      const siguienteSet = new Set(expandidasSetRef.current)
 
       if (seraExpandida) {
-        activarPausaFlecha()
+        siguienteSet.add(claveTarjeta)
       } else {
-        if (timerFlechaRef.current !== null) {
-          window.clearTimeout(timerFlechaRef.current)
-          timerFlechaRef.current = null
-        }
-        pausadoFlechaRef.current = false
+        siguienteSet.delete(claveTarjeta)
       }
+
+      expandidasSetRef.current = siguienteSet
 
       return {
         ...prev,
@@ -176,6 +181,8 @@ export default function PasarelaProductos({ productos = [] }) {
         mantenerEnVentanaCentral(el)
       }
 
+      const hayDesplegableAbierto = expandidasSetRef.current.size > 0
+
       if (Math.abs(deltaPendienteRef.current) > 0.2) {
         const pasoSuave = deltaPendienteRef.current * 0.18
         const ajuste =
@@ -191,7 +198,11 @@ export default function PasarelaProductos({ productos = [] }) {
       } else {
         deltaPendienteRef.current = 0
 
-        if (!pausadoHoverRef.current && !pausadoFlechaRef.current) {
+        if (
+          !pausadoHoverRef.current &&
+          !pausadoFlechaRef.current &&
+          !hayDesplegableAbierto
+        ) {
           posicionExactaRef.current = el.scrollLeft + velocidadAutoPorFrame
           el.scrollLeft = posicionExactaRef.current
           mantenerEnVentanaCentral(el)
@@ -407,3 +418,4 @@ export default function PasarelaProductos({ productos = [] }) {
     </section>
   )
 }
+
