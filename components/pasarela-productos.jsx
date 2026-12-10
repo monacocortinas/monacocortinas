@@ -304,22 +304,6 @@ export default function PasarelaProductos({ productos = [] }) {
                   data-tarjeta-producto
                   className="group relative flex-shrink-0 w-[calc(100vw-4.5rem)] max-w-[272px] sm:w-72 h-48 sm:h-56 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
                 >
-                  <a
-                    href={wpLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      dispararConversionYRedirigir({
-                        url: wpLink,
-                        eventName: "whatsapp_click",
-                        newTab: true,
-                      })
-                    }}
-                    aria-label={`Consultar por ${nombre} en WhatsApp`}
-                    className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
-                  />
-
                   <Image
                     src={imagen}
                     alt={nombre}
@@ -329,7 +313,7 @@ export default function PasarelaProductos({ productos = [] }) {
                   />
 
                   <div
-                    className={`absolute inset-0 transition-all duration-300 ${
+                    className={`pointer-events-none absolute inset-0 transition-all duration-300 ${
                       estaExpandida
                         ? "bg-gradient-to-t from-black/95 via-black/80 to-black/25"
                         : "bg-gradient-to-t from-black/85 via-black/30 to-transparent"
