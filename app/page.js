@@ -144,7 +144,7 @@ const TRABAJOS_REALIZADOS = [
       "Se renovó el paño galvanizado y se reemplazó la puerta de escape oxidada por un conjunto reforzado con terminación en negro mate, bisagras resistentes y cerradura de seguridad.",
   },
   {
-    beforeSrc: "/images/antes7.jfif",
+    beforeSrc: "/images/antes7.jpeg",
     afterSrc: "/images/despues7.jpeg",
     tag: "Comercial",
     title: "Cortina Americana en Frente Comercial",
