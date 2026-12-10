@@ -28,6 +28,12 @@ function crearUrlWhatsApp(mensaje = MENSAJE_NAV_WP) {
   return `https://wa.me/${TELEFONO_WP}?text=${encodeURIComponent(mensaje)}`
 }
 
+function crearMensajeTrabajoWp(item) {
+  const titulo = item?.title || "este trabajo"
+  const rubro = item?.tag ? ` (${item.tag})` : ""
+  return `Hola Mónaco, vengo de la web y quisiera consultar por el trabajo "${titulo}"${rubro} para pedir presupuesto.`
+}
+
 function dispararConversionYRedirigir({ url, eventName, newTab = true }) {
   if (!url || typeof window === "undefined") return
 
@@ -144,7 +150,7 @@ const TRABAJOS_REALIZADOS = [
       "Se renovó el paño galvanizado y se reemplazó la puerta de escape oxidada por un conjunto reforzado con terminación en negro mate, bisagras resistentes y cerradura de seguridad.",
   },
   {
-    beforeSrc: "/images/antes7.jpeg",
+    beforeSrc: "/images/antes7.jfif",
     afterSrc: "/images/despues7.jpeg",
     tag: "Comercial",
     title: "Cortina Americana en Frente Comercial",
@@ -442,15 +448,33 @@ export default function MonacoCortinasPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
               {TRABAJOS_REALIZADOS.map((item, index) => (
-                <ComparadorAntesDespues
+                <div
                   key={index}
-                  imagenAntes={item.beforeSrc}
-                  imagenDespues={item.afterSrc}
-                  rubro={item.tag}
-                  titulo={item.title}
-                  descripcion={item.description}
-                  detalleTrabajo={item.detalle}
-                />
+                  className="flex flex-col rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden shadow-lg"
+                >
+                  <ComparadorAntesDespues
+                    imagenAntes={item.beforeSrc}
+                    imagenDespues={item.afterSrc}
+                    rubro={item.tag}
+                    titulo={item.title}
+                    descripcion={item.description}
+                    detalleTrabajo={item.detalle}
+                  />
+
+                  <div className="px-3.5 py-2.5 sm:px-5 sm:py-3 bg-slate-900/95 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                    <span className="text-[11px] sm:text-xs text-slate-300 truncate">
+                      ¿Querés algo similar en tu frente o cochera?
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleWhatsApp(crearMensajeTrabajoWp(item))}
+                      className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 text-[11px] sm:text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Consultar por WhatsApp
+                    </button>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
