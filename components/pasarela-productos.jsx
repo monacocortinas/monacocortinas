@@ -64,6 +64,8 @@ export default function PasarelaProductos({ productos = [] }) {
       window.clearTimeout(timerFlechaRef.current)
       timerFlechaRef.current = null
     }
+    pausadoFlechaRef.current = false
+    deltaPendienteRef.current = 0
 
     setTarjetasExpandidas((prev) => {
       const seraExpandida = !prev[claveTarjeta]
@@ -183,7 +185,10 @@ export default function PasarelaProductos({ productos = [] }) {
 
       const hayDesplegableAbierto = expandidasSetRef.current.size > 0
 
-      if (Math.abs(deltaPendienteRef.current) > 0.2) {
+      if (hayDesplegableAbierto) {
+        deltaPendienteRef.current = 0
+        posicionExactaRef.current = el.scrollLeft
+      } else if (Math.abs(deltaPendienteRef.current) > 0.2) {
         const pasoSuave = deltaPendienteRef.current * 0.18
         const ajuste =
           Math.abs(pasoSuave) < 1.2
@@ -198,11 +203,7 @@ export default function PasarelaProductos({ productos = [] }) {
       } else {
         deltaPendienteRef.current = 0
 
-        if (
-          !pausadoHoverRef.current &&
-          !pausadoFlechaRef.current &&
-          !hayDesplegableAbierto
-        ) {
+        if (!pausadoHoverRef.current && !pausadoFlechaRef.current) {
           posicionExactaRef.current = el.scrollLeft + velocidadAutoPorFrame
           el.scrollLeft = posicionExactaRef.current
           mantenerEnVentanaCentral(el)
@@ -418,4 +419,3 @@ export default function PasarelaProductos({ productos = [] }) {
     </section>
   )
 }
-
