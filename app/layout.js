@@ -10,7 +10,7 @@ const ICON_VERSION = "v6"
 export const metadata = {
   metadataBase: new URL("https://monacocortinas.com"),
   title: {
-    default: "Cortinas Metálicas Automáticas Buenos Aires | Cortinas de Seguridad Enrollables | Mónaco +20 Años",
+    default: "Cortinas Metálicas Mónaco ",
     template: "%s | Mónaco Cortinas Metálicas - Fabricación Premium Buenos Aires",
   },
   description:
@@ -341,7 +341,7 @@ export const metadata = {
       "🥇 Líderes en cortinas metálicas automáticas y de seguridad. Fabricación propia, instalación 24/7 en Buenos Aires y GBA. ¡Cotizá GRATIS ahora!",
     images: [
       {
-        url: "https://monacocortinas.com/images/cortinas-metalicas-automaticas-buenos-aires.jpg",
+        url: "https://monacocortinas.com/images/cortinas-metalicas--buenos-aires.jpg",
         width: 1200,
         height: 630,
         alt: "Cortinas metálicas automáticas premium Buenos Aires - Mónaco fabricación propia",
@@ -370,7 +370,7 @@ export const metadata = {
     title: "Cortinas Metálicas Automáticas 24/7 | Buenos Aires | Presupuesto GRATIS",
     description:
       "🥇 Cortinas metálicas automáticas premium. Fabricación propia, instalación 24/7, +20 años experiencia. Capital Federal y GBA. ¡Cotizá YA!",
-    images: ["https://monacocortinas.com/images/cortinas-metalicas-automaticas-buenos-aires.jpg"],
+    images: ["https://monacocortinas.com/images/cortinas-metalicas--buenos-aires.jpg"],
   },
   verification: {
     google: "google-site-verification-code",
