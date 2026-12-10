@@ -21,7 +21,7 @@ const DEV_LINKEDIN_URL = "https://www.linkedin.com/in/anabela-parareda-653523229
 const DEV_WHATSAPP_URL =
   "https://wa.me/5491173673380?text=" +
   encodeURIComponent(
-    "Hola xaepsx, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
+    "Hola Anabela, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
   )
 
 function crearUrlWhatsApp(mensaje = MENSAJE_NAV_WP) {
@@ -555,7 +555,7 @@ export default function MonacoCortinasPage() {
               <span>
                 Desarrollo web:{" "}
                 <span className="text-slate-200 font-semibold">
-                  xaepsx
+                  Anabela Parareda
                 </span>
               </span>
               <span className="text-slate-600" aria-hidden="true">
