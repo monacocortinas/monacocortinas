@@ -21,7 +21,7 @@ const DEV_LINKEDIN_URL = "https://www.linkedin.com/in/anabela-parareda-653523229
 const DEV_WHATSAPP_URL =
   "https://wa.me/5491173673380?text=" +
   encodeURIComponent(
-    "Hola Anabela, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
+    "Hola xaepsx, vi la web de Mónaco y me gustaría consultar por un desarrollo web."
   )
 
 function crearUrlWhatsApp(mensaje = MENSAJE_NAV_WP) {
@@ -437,16 +437,16 @@ export default function MonacoCortinasPage() {
           }}
         >
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
-            <div className="mb-5 sm:mb-10 text-center">
-              <h2 className="text-lg sm:text-3xl font-extrabold tracking-tight text-white leading-tight drop-shadow">
+            <div className="mb-5 sm:mb-8 text-center">
+              <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight drop-shadow">
                 Trabajos realizados
               </h2>
-              <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-300/90 max-w-2xl mx-auto">
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-2xl mx-auto">
                 Mové la barra central en cada obra para comparar el antes y el después de nuestras instalaciones residenciales, comerciales e industriales.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-7">
               {TRABAJOS_REALIZADOS.map((item, index) => (
                 <div
                   key={index}
@@ -462,13 +462,13 @@ export default function MonacoCortinasPage() {
                   />
 
                   <div className="px-3.5 py-2.5 sm:px-5 sm:py-3 bg-slate-900/95 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                    <span className="text-[11px] sm:text-xs text-slate-300 truncate">
+                    <span className="text-xs text-slate-300 truncate">
                       ¿Querés algo similar en tu frente o cochera?
                     </span>
                     <button
                       type="button"
                       onClick={() => handleWhatsApp(crearMensajeTrabajoWp(item))}
-                      className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 text-[11px] sm:text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+                      className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       Consultar por WhatsApp
@@ -510,7 +510,7 @@ export default function MonacoCortinasPage() {
                   <p className="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase leading-tight">
                     Fca. <span className="text-[#0096DB]">Mónaco</span>
                   </p>
-                  <p className="text-[11px] uppercase tracking-widest text-sky-300/80 font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-sky-300/80 font-semibold">
                     Cortinas Metálicas
                   </p>
                 </div>
@@ -542,20 +542,20 @@ export default function MonacoCortinasPage() {
                   Consultar por WhatsApp
                 </button>
               </div>
-              <div className="mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+              <div className="mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 text-xs text-slate-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#0096DB]" />
                 <span>Atención directa de fábrica</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
+          <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-400 text-center sm:text-left">
             <p>© {anioActual} Fca. Mónaco. Todos los derechos reservados.</p>
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2 gap-y-1 text-slate-400">
               <span>
                 Desarrollo web:{" "}
                 <span className="text-slate-200 font-semibold">
-                  Anabela Parareda
+                  xaepsx
                 </span>
               </span>
               <span className="text-slate-600" aria-hidden="true">
